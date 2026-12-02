@@ -35,6 +35,50 @@ async function expectFocus(locator: Locator) {
         .toBe(true);
 }
 
+test('keeps the selected option highlighted while editing the search', async () => {
+    const { container, select } = await mount(Fixture);
+    container.style.setProperty('--wa-form-control-activated-color', 'rgb(36, 68, 92)');
+    container.style.setProperty('--wa-color-brand-on-loud', 'rgb(250, 248, 239)');
+    container.style.setProperty('--wa-color-focus', 'rgb(85, 43, 115)');
+    container.style.setProperty('--wa-transition-fast', '0ms');
+    const selected = page.getByRole('option', { name: 'Chá' });
+    const first = page.getByRole('option', { name: 'Café com leite' });
+    const search = page.getByRole('searchbox', { name: 'Search options' });
+    const trigger = page.getByRole('combobox', { name: 'Destination' });
+    await trigger.click();
+    await expectFocus(search);
+    const triggerPart = select.shadowRoot?.querySelector('[part~="combobox"]');
+    const searchPart = select.shadowRoot
+        ?.querySelector('wa-input')
+        ?.shadowRoot?.querySelector('[part~="input-wrapper"]');
+    if (!triggerPart || !searchPart) throw new Error('Expected both form control parts.');
+    expect(getComputedStyle(searchPart).outlineColor).toBe('rgb(85, 43, 115)');
+    expect(getComputedStyle(triggerPart).outlineColor).toBe('rgba(0, 0, 0, 0)');
+    await expect.element(selected).toHaveStyle({
+        backgroundColor: 'rgb(36, 68, 92)',
+        color: 'rgb(250, 248, 239)',
+    });
+    await search.fill('cafe');
+    await expect.element(selected).not.toBeInTheDocument();
+    await search.fill('');
+    await expect.element(selected).toHaveStyle({ backgroundColor: 'rgb(36, 68, 92)' });
+
+    await userEvent.keyboard('{ArrowDown}');
+    await expectFocus(first);
+    expect(getComputedStyle(triggerPart).outlineColor).toBe('rgb(85, 43, 115)');
+    await expect.element(first).toHaveStyle({ backgroundColor: 'rgb(36, 68, 92)' });
+    await expect.element(selected).not.toHaveStyle({ backgroundColor: 'rgb(36, 68, 92)' });
+    await expect.element(selected).toHaveAttribute('aria-selected', 'true');
+    await userEvent.keyboard('{ArrowUp}');
+    await expectFocus(search);
+    await expect.element(selected).toHaveStyle({ backgroundColor: 'rgb(36, 68, 92)' });
+    expect(getComputedStyle(triggerPart).outlineColor).toBe('rgba(0, 0, 0, 0)');
+    await userEvent.keyboard('{Escape}');
+    await expectFocus(trigger);
+    await expect.element(search).not.toBeInTheDocument();
+    expect(getComputedStyle(triggerPart).outlineColor).toBe('rgb(85, 43, 115)');
+});
+
 test('filters labels, navigates enabled results and commits a numeric Inertia value', async () => {
     const { container, select } = await mount(Fixture);
     const form = container.querySelector('form');
@@ -124,6 +168,7 @@ test('uses app defaults per field and keeps mixed values distinct in a multiple 
         },
         createFrontAwesome({ optionValue: 'id', optionLabel: 'title' }),
     );
+    select.style.setProperty('--wa-form-control-activated-color', 'rgb(66, 43, 71)');
 
     await expect
         .poll(() => select.selectedOptions.map((option) => option.label))
@@ -138,6 +183,11 @@ test('uses app defaults per field and keeps mixed values distinct in a multiple 
     expect(select.open).toBe(true);
     await userEvent.keyboard('{ArrowUp}');
     await expectFocus(search);
+    await search.fill('');
+    const selectedStyle = { backgroundColor: 'rgb(66, 43, 71)' };
+    await expect.element(page.getByRole('option', { name: 'Numeric' })).toHaveStyle(selectedStyle);
+    await expect.element(page.getByRole('option', { name: 'Text' })).toHaveStyle(selectedStyle);
+    await expect.element(page.getByRole('option', { name: 'Off' })).not.toHaveStyle(selectedStyle);
     await search.fill('Off');
     await page.getByRole('option', { name: 'Off' }).click();
     await expectFocus(search);

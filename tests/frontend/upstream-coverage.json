@@ -817,6 +817,10 @@
         },
         {
           "file": "tests/frontend/option-selection.browser.test.ts",
+          "title": "keeps the selected option highlighted while editing the search"
+        },
+        {
+          "file": "tests/frontend/option-selection.browser.test.ts",
           "title": "filters labels, navigates enabled results and commits a numeric Inertia value"
         },
         {

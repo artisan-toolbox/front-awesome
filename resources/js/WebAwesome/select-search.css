@@ -37,6 +37,13 @@
     inline-size: 100%;
 }
 
-:host([open]) .form-control:has(.fa-select-search:focus-within) [part~='combobox'] {
+:host([open]:focus) [part~='combobox']:not(:focus-within),
+:host([open]) [part~='form-control']:has(.fa-select-search:focus-within) [part~='combobox'] {
     outline-color: transparent;
+}
+
+[part~='form-control']:has(.fa-select-search:focus-within)
+    ::slotted(wa-option:state(selected):not(:state(disabled))) {
+    background-color: var(--wa-form-control-activated-color);
+    color: var(--current-text-color);
 }

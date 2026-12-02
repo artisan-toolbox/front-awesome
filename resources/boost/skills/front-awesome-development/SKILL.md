@@ -316,6 +316,8 @@ const cities = [
 
 Open City and type `sao`. Select shows São Paulo, and choosing it keeps the numeric ID `1` in `city`. Press Down Arrow to move focus to the first enabled match and Enter to choose it. Set `strict-search` to match case and accents exactly. Combobox uses Web Awesome's native editable field for searching and commits selection changes to the Vue or Inertia model.
 
+Starting in Front Awesome `1.0.0-beta.14`, the Select search field shows the focus ring while it has focus. Visible, enabled selections keep their highlight while you search. Both styles use your application's existing Web Awesome theme tokens. To check your theme, open City and type `sao`. São Paulo stays highlighted.
+
 Use `#option="{ value, label, option }"` to customize option content. `label` is display text, `value` is the resolved model value, and `option` is the original array entry. Place decorations in the `start` or `end` slot. Use `disabled: true` on an object to make it unavailable. Move manually slotted Option children to `options` when migrating.
 
 Set `grouped` and pass groups such as `[{ label: 'Northeast', options: [{ id: 1, name: 'Recife' }] }]`. With `option-value="id"` and `option-label="name"`, choosing Recife stores the number `1`. Use the exported `OptionGroup<T>` type for grouped data in TypeScript. A group label is optional. The controls insert one divider between visible groups and hide groups with no matching options. The slot customizes individual options. An option with an undefined resolved value is skipped.

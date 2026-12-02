@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- Keep selected options highlighted while the Select search field has focus. The highlight follows the active theme and moves to the focused option during keyboard navigation. Only the search field shows a focus ring while typing.
+
 ## [1.0.0-beta.13] - 2026-11-28
 
 ### Features
