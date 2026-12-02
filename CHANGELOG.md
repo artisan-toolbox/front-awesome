@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## [1.0.0-beta.14] - 2026-12-02
 
 ### Fixes
 
-- Keep selected options highlighted while the Select search field has focus. The highlight follows the active theme and moves to the focused option during keyboard navigation. Only the search field shows a focus ring while typing.
+- **Preserve selection highlighting while searching in Select** (`db604a5`)
+  Visible, enabled selections stay highlighted while the search field has focus. The highlight and the search focus ring use the active Web Awesome theme. Arrow keys move the highlight to the focused option while preserving the selection. Returning focus to the search field restores the selection highlight.
 
 ## [1.0.0-beta.13] - 2026-11-28
 
