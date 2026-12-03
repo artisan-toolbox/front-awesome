@@ -1,6 +1,7 @@
-import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import vue from '@vitejs/plugin-vue';
 import { build } from 'vite-plus';
 import { expect, test } from 'vite-plus/test';
@@ -83,6 +84,46 @@ test('builds a Core barrel consumer without resolving the optional Pro component
                 },
             }),
         ).resolves.toBeDefined();
+    } finally {
+        await rm(directory, { recursive: true, force: true });
+    }
+});
+
+test('builds with an older selected edition and defers the error for a 3.15 component', async () => {
+    const directory = await mkdtemp(resolve(tmpdir(), 'front-awesome-older-pro-'));
+    try {
+        const edition = resolve(directory, 'node_modules/@web.awesome.me/webawesome-pro');
+        await mkdir(resolve(edition, 'dist/components/icon'), { recursive: true });
+        await writeFile(
+            resolve(edition, 'package.json'),
+            '{"name":"@web.awesome.me/webawesome-pro","version":"3.14.0","type":"module"}',
+        );
+        await writeFile(
+            resolve(edition, 'dist/components/icon/icon.js'),
+            'export const icon = true;',
+        );
+        const entry = resolve(directory, 'entry.ts');
+        await writeFile(
+            entry,
+            [
+                "export { icon } from '#front-awesome-webawesome/components/icon/icon.js';",
+                "export const loadLightbox = () => import('#front-awesome-webawesome/components/lightbox/lightbox.js');",
+            ].join('\n'),
+        );
+        await build({
+            root: directory,
+            configFile: false,
+            logLevel: 'silent',
+            plugins: [frontAwesome()],
+            build: { lib: { entry, formats: ['es'], fileName: 'consumer' } },
+        });
+        const { icon, loadLightbox } = await import(
+            pathToFileURL(resolve(directory, 'dist/consumer.mjs')).href
+        );
+        expect(icon).toBe(true);
+        await expect(loadLightbox()).rejects.toThrow(
+            'Front Awesome wa-lightbox requires Web Awesome 3.15.0 or later in the selected edition.',
+        );
     } finally {
         await rm(directory, { recursive: true, force: true });
     }

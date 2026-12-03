@@ -240,7 +240,17 @@
     "./data-view": "./resources/js/data-view/index.ts",
     "./data-view/DataView.vue": "./resources/js/data-view/DataView.vue",
     "./components/RichTextEditor.vue": "./resources/js/components/WebAwesomePro/RichTextEditor.vue",
-    "./components/WebAwesome/RichTextEditor.vue": "./resources/js/components/WebAwesomePro/RichTextEditor.vue"
+    "./components/WebAwesome/RichTextEditor.vue": "./resources/js/components/WebAwesomePro/RichTextEditor.vue",
+    "./components/CodeHighlighter.vue": "./resources/js/components/WebAwesome/CodeHighlighter.vue",
+    "./components/WebAwesome/CodeHighlighter.vue": "./resources/js/components/WebAwesome/CodeHighlighter.vue",
+    "./components/Counter.vue": "./resources/js/components/WebAwesome/Counter.vue",
+    "./components/WebAwesome/Counter.vue": "./resources/js/components/WebAwesome/Counter.vue",
+    "./components/Lightbox.vue": "./resources/js/components/WebAwesome/Lightbox.vue",
+    "./components/WebAwesome/Lightbox.vue": "./resources/js/components/WebAwesome/Lightbox.vue",
+    "./components/LightboxItem.vue": "./resources/js/components/WebAwesome/LightboxItem.vue",
+    "./components/WebAwesome/LightboxItem.vue": "./resources/js/components/WebAwesome/LightboxItem.vue",
+    "./components/NumberTicker.vue": "./resources/js/components/WebAwesome/NumberTicker.vue",
+    "./components/WebAwesome/NumberTicker.vue": "./resources/js/components/WebAwesome/NumberTicker.vue"
   },
   "scripts": {
     "build": "vp build",
@@ -270,7 +280,7 @@
     "translations:check": "node scripts/generate-printing-messages.mjs --check && node scripts/generate-localization-casing.mjs --check"
   },
   "dependencies": {
-    "@awesome.me/webawesome": "^3.14.0",
+    "@awesome.me/webawesome": "^3.15.0",
     "@vueuse/core": "^14.0.0",
     "overlayscrollbars": "2.17.1",
     "vue-i18n": "^11.4.18"

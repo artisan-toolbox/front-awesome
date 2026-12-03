@@ -48,6 +48,13 @@ export const webAwesomeModels = {
     Drawer: [open()],
     Dropdown: [open()],
     KnownDate: [{ ...value('value', 'date', 'string', ['input', 'change']), autofill: 'host' }],
+    Lightbox: [
+        open(),
+        {
+            ...state('index', 'number', ['wa-item-change']),
+            reader: { kind: 'detail', key: 'index' },
+        },
+    ],
     NumberInput: [
         {
             ...value('value', 'nullableString', 'nullableString', ['input', 'change']),

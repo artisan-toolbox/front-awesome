@@ -67,7 +67,18 @@ Reload the page after changing each selector and confirm persistence. See the gr
 
 ## Web Awesome component imports
 
-The Web Awesome wrappers live under `components/WebAwesome`. Front Awesome beta.13 exports 73 Core wrappers and checks them against Web Awesome Core 3.15.0. Five experimental Core elements in that version have no wrapper. Confirm the installed revision before use. Import components such as `Checkbox`, `Select`, `Option`, `Dialog`, `Card`, `Button`, `ButtonGroup`, `Input`, `Page`, and `Icon`, and their prop types from `@artisan-toolbox/front-awesome/components/WebAwesome`, or import an individual wrapper such as `@artisan-toolbox/front-awesome/components/WebAwesome/Input.vue`. Existing `components` named imports and direct `.vue` imports remain available. `Appearance` stays in `@artisan-toolbox/front-awesome/components` because it controls the application appearance.
+The Web Awesome wrappers live under `components/WebAwesome`. The current source exports 78 Core wrappers and checks them against Web Awesome Core 3.15.0. Confirm the installed revision before using a source preview. Import components such as `Checkbox`, `Select`, `Option`, `Dialog`, `Card`, `Button`, `ButtonGroup`, `Input`, `Page`, and `Icon`, and their prop types from `@artisan-toolbox/front-awesome/components/WebAwesome`, or import an individual wrapper such as `@artisan-toolbox/front-awesome/components/WebAwesome/Input.vue`. Existing `components` named imports and direct `.vue` imports remain available. `Appearance` stays in `@artisan-toolbox/front-awesome/components` because it controls the application appearance.
+
+### Web Awesome 3.15 wrappers
+
+In the Front Awesome source preview, import `CodeHighlighter`, `Counter`, `Lightbox`, `LightboxItem`, and `NumberTicker` from `@artisan-toolbox/front-awesome/components/WebAwesome`. These experimental components require 3.15.0 or later in the selected Web Awesome edition. Keep the existing Vite plugin and styles.
+
+- Pass a string to `CodeHighlighter` with `:code="source"` to keep its whitespace and markup. Set `language="html"` to highlight HTML. The built-in copy control copies the source. When serving an on-demand grammar, configure the Web Awesome asset base path.
+- Pass `:duration="5000"` to `Counter` for a five-second countdown or bind an ISO date or a `Date` instance. Set `direction="up"` to show elapsed time. Use `@wa-finish` for a running countdown and bind `:paused` to pause and resume.
+- Put `LightboxItem` components directly inside `Lightbox`. Give each item a full-size `src` and a thumbnail with useful alternative text. Clicking the thumbnail opens the gallery. Bind `v-model:open` and `v-model:index` to track visibility and the zero-based index.
+- Set `:start-value="1000"` and `:value="1250"` on `NumberTicker` to animate to 1,250 as it scrolls into view. Add `eager` to start on mount. Use `@wa-finish` when the animation ends. Counter and NumberTicker accept native `valueFormatter` callbacks.
+
+See the [Media examples](https://atb.dev.br/docs/front-awesome/web-awesome/components/media) and [Helpers examples](https://atb.dev.br/docs/front-awesome/web-awesome/components/helpers).
 
 ## Masked text fields
 

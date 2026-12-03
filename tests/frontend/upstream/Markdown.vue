@@ -5,7 +5,7 @@
                 <component
                     :is="'script'"
                     type="text/markdown"
-                    :text-content="markdownContents[0]"
+                    :textContent.prop="markdownContents[0]"
                 ></component>
             </Markdown>
         </template>
@@ -14,7 +14,7 @@
                 <component
                     :is="'script'"
                     type="text/markdown"
-                    :text-content="markdownContents[1]"
+                    :textContent.prop="markdownContents[1]"
                 ></component>
             </Markdown>
         </template>
@@ -23,7 +23,7 @@
                 <component
                     :is="'script'"
                     type="text/markdown"
-                    :text-content="markdownContents[2]"
+                    :textContent.prop="markdownContents[2]"
                 ></component>
             </Markdown>
         </template>
@@ -32,7 +32,7 @@
                 <component
                     :is="'script'"
                     type="text/markdown"
-                    :text-content="markdownContents[3]"
+                    :textContent.prop="markdownContents[3]"
                 ></component>
             </Markdown>
         </template>
@@ -41,7 +41,7 @@
                 <component
                     :is="'script'"
                     type="text/markdown"
-                    :text-content="markdownContents[4]"
+                    :textContent.prop="markdownContents[4]"
                 ></component>
             </Markdown>
         </template>
@@ -50,7 +50,7 @@
                 <component
                     :is="'script'"
                     type="text/markdown"
-                    :text-content="markdownContents[5]"
+                    :textContent.prop="markdownContents[5]"
                 ></component>
             </Markdown>
         </template>
@@ -59,7 +59,7 @@
                 <component
                     :is="'script'"
                     type="text/markdown"
-                    :text-content="markdownContents[6]"
+                    :textContent.prop="markdownContents[6]"
                 ></component>
             </Markdown>
         </template>
@@ -69,7 +69,7 @@
                     <component
                         :is="'script'"
                         type="text/markdown"
-                        :text-content="markdownContents[7]"
+                        :textContent.prop="markdownContents[7]"
                     ></component>
                 </Markdown>
                 <br />

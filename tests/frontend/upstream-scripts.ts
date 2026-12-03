@@ -13,6 +13,7 @@ import {
     getIconLibrary,
 } from '#front-awesome-webawesome/components/icon/library.js';
 import { getIconFolder } from '#front-awesome-webawesome/components/icon/library.default.js';
+import { registerCodeGrammar } from '@awesome.me/webawesome/dist/components/code-highlighter/grammars.js';
 import { html } from 'lit';
 
 const upstream = {
@@ -25,6 +26,7 @@ const upstream = {
     unregisterIconLibrary,
     getIconFolder,
     setDefaultIconFamily,
+    registerCodeGrammar,
 };
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 

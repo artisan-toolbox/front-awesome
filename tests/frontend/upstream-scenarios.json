@@ -67,6 +67,10 @@
       "tag": "wa-checkbox-group"
     },
     {
+      "name": "CodeHighlighter",
+      "tag": "wa-code-highlighter"
+    },
+    {
       "name": "ColorPicker",
       "tag": "wa-color-picker"
     },
@@ -77,6 +81,10 @@
     {
       "name": "CopyButton",
       "tag": "wa-copy-button"
+    },
+    {
+      "name": "Counter",
+      "tag": "wa-counter"
     },
     {
       "name": "Details",
@@ -135,6 +143,14 @@
       "tag": "wa-known-date"
     },
     {
+      "name": "Lightbox",
+      "tag": "wa-lightbox"
+    },
+    {
+      "name": "LightboxItem",
+      "tag": "wa-lightbox-item"
+    },
+    {
       "name": "Markdown",
       "tag": "wa-markdown"
     },
@@ -145,6 +161,10 @@
     {
       "name": "NumberInput",
       "tag": "wa-number-input"
+    },
+    {
+      "name": "NumberTicker",
+      "tag": "wa-number-ticker"
     },
     {
       "name": "Option",
@@ -3065,6 +3085,368 @@
       "inputAdaptation": null
     },
     {
+      "id": "code-highlighter-1",
+      "component": "CodeHighlighter",
+      "tag": "wa-code-highlighter",
+      "title": "Code Highlighter",
+      "source": "skills/webawesome/references/components/code-highlighter.md",
+      "original": "<wa-code-highlighter language=\"html\">\n  &lt;wa-button variant=\"brand\"&gt;\n    &lt;wa-icon slot=\"start\" name=\"rocket\"&gt;&lt;/wa-icon&gt;\n    Launch\n  &lt;/wa-button&gt;\n</wa-code-highlighter>",
+      "markup": "<wa-code-highlighter data-upstream-index=\"0\" language=\"html\">\n  &lt;wa-button variant=\"brand\"&gt;\n    &lt;wa-icon slot=\"start\" name=\"rocket\"&gt;&lt;/wa-icon&gt;\n    Launch\n  &lt;/wa-button&gt;\n</wa-code-highlighter>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "code-highlighter-2",
+      "component": "CodeHighlighter",
+      "tag": "wa-code-highlighter",
+      "title": "Language",
+      "source": "skills/webawesome/references/components/code-highlighter.md",
+      "original": "<wa-code-highlighter language=\"rust\">\n  fn main() {\n      let crabs = [\"Ferris\", \"Sebastian\", \"Mr. Krabs\"];\n\n      for crab in crabs.iter() {\n          println!(\"Hello, {crab}!\");\n      }\n  }\n</wa-code-highlighter>",
+      "markup": "<wa-code-highlighter data-upstream-index=\"0\" language=\"rust\">\n  fn main() {\n      let crabs = [\"Ferris\", \"Sebastian\", \"Mr. Krabs\"];\n\n      for crab in crabs.iter() {\n          println!(\"Hello, {crab}!\");\n      }\n  }\n</wa-code-highlighter>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "code-highlighter-3",
+      "component": "CodeHighlighter",
+      "tag": "wa-code-highlighter",
+      "title": "Escaping Code",
+      "source": "skills/webawesome/references/components/code-highlighter.md",
+      "original": "<wa-code-highlighter language=\"ts\">\n  function firstOrDefault&lt;T>(items: T[], fallback: T): T {\n    return items.length > 0 && items[0] !== undefined ? items[0] : fallback;\n  }\n</wa-code-highlighter>",
+      "markup": "<wa-code-highlighter data-upstream-index=\"0\" language=\"ts\">\n  function firstOrDefault&lt;T>(items: T[], fallback: T): T {\n    return items.length > 0 && items[0] !== undefined ? items[0] : fallback;\n  }\n</wa-code-highlighter>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "code-highlighter-4",
+      "component": "CodeHighlighter",
+      "tag": "wa-code-highlighter",
+      "title": "Escaping Code",
+      "source": "skills/webawesome/references/components/code-highlighter.md",
+      "original": "<wa-code-highlighter language=\"html\">\n  <script type=\"text/plain\">\n    <p class=\"menu\">Fish &amp; chips</p>\n  </script>\n</wa-code-highlighter>",
+      "markup": "<wa-code-highlighter data-upstream-index=\"0\" language=\"html\">\n  <script type=\"text/plain\">\n    <p class=\"menu\">Fish &amp; chips</p>\n  </script>\n</wa-code-highlighter>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 1,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "code-highlighter-5",
+      "component": "CodeHighlighter",
+      "tag": "wa-code-highlighter",
+      "title": "Preserving Indentation",
+      "source": "skills/webawesome/references/components/code-highlighter.md",
+      "original": "<wa-code-highlighter language=\"yaml\" without-dedent>\n    # This block keeps its four-space indent\n    name: Web Awesome\n    version: 3</wa-code-highlighter>",
+      "markup": "<wa-code-highlighter data-upstream-index=\"0\" language=\"yaml\" without-dedent>\n    # This block keeps its four-space indent\n    name: Web Awesome\n    version: 3</wa-code-highlighter>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "code-highlighter-6",
+      "component": "CodeHighlighter",
+      "tag": "wa-code-highlighter",
+      "title": "Wrapping Long Lines",
+      "source": "skills/webawesome/references/components/code-highlighter.md",
+      "original": "<wa-code-highlighter language=\"js\" wrap>\n  const message = 'This line is long enough to wrap onto the next line instead of making the code block scroll horizontally.';\n</wa-code-highlighter>",
+      "markup": "<wa-code-highlighter data-upstream-index=\"0\" language=\"js\" wrap>\n  const message = 'This line is long enough to wrap onto the next line instead of making the code block scroll horizontally.';\n</wa-code-highlighter>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "code-highlighter-7",
+      "component": "CodeHighlighter",
+      "tag": "wa-code-highlighter",
+      "title": "Label",
+      "source": "skills/webawesome/references/components/code-highlighter.md",
+      "original": "<wa-code-highlighter language=\"bash\" label=\"Install command\">\n  npm install @awesome.me/webawesome\n</wa-code-highlighter>",
+      "markup": "<wa-code-highlighter data-upstream-index=\"0\" language=\"bash\" label=\"Install command\">\n  npm install @awesome.me/webawesome\n</wa-code-highlighter>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "code-highlighter-8",
+      "component": "CodeHighlighter",
+      "tag": "wa-code-highlighter",
+      "title": "Removing the Copy Button",
+      "source": "skills/webawesome/references/components/code-highlighter.md",
+      "original": "<wa-code-highlighter language=\"css\" without-copy>\n  .catfish {\n    border-radius: 50%;\n  }\n</wa-code-highlighter>",
+      "markup": "<wa-code-highlighter data-upstream-index=\"0\" language=\"css\" without-copy>\n  .catfish {\n    border-radius: 50%;\n  }\n</wa-code-highlighter>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "code-highlighter-9",
+      "component": "CodeHighlighter",
+      "tag": "wa-code-highlighter",
+      "title": "Customizing",
+      "source": "skills/webawesome/references/components/code-highlighter.md",
+      "original": "<wa-code-highlighter language=\"js\" class=\"code-highlighter-colors\">\n  // Count the fish in the sea\n  const fish = ['catfish', 'swordfish', 'pufferfish'];\n  console.log(`There are ${fish.length} kinds of fish`);\n</wa-code-highlighter>\n\n<style>\n  .code-highlighter-colors {\n    --comment-color: light-dark(var(--wa-color-pink-40), var(--wa-color-pink-60));\n    --keyword-color: light-dark(var(--wa-color-orange-40), var(--wa-color-orange-60));\n    --string-color: light-dark(var(--wa-color-cyan-40), var(--wa-color-cyan-60));\n  }\n</style>",
+      "markup": "<wa-code-highlighter data-upstream-index=\"0\" language=\"js\" class=\"code-highlighter-colors\">\n  // Count the fish in the sea\n  const fish = ['catfish', 'swordfish', 'pufferfish'];\n  console.log(`There are ${fish.length} kinds of fish`);\n</wa-code-highlighter>\n\n",
+      "scripts": [],
+      "styles": [
+        ".code-highlighter-colors {\n    --comment-color: light-dark(var(--wa-color-pink-40), var(--wa-color-pink-60));\n    --keyword-color: light-dark(var(--wa-color-orange-40), var(--wa-color-orange-60));\n    --string-color: light-dark(var(--wa-color-cyan-40), var(--wa-color-cyan-60));\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "code-highlighter-10",
+      "component": "CodeHighlighter",
+      "tag": "wa-code-highlighter",
+      "title": "Customizing",
+      "source": "skills/webawesome/references/components/code-highlighter.md",
+      "original": "<wa-code-highlighter language=\"css\" class=\"wa-dark\">\n  .moonwalk {\n    animation: slide-back 2s ease-in-out infinite;\n  }\n</wa-code-highlighter>",
+      "markup": "<wa-code-highlighter data-upstream-index=\"0\" language=\"css\" class=\"wa-dark\">\n  .moonwalk {\n    animation: slide-back 2s ease-in-out infinite;\n  }\n</wa-code-highlighter>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "code-highlighter-11",
+      "component": "CodeHighlighter",
+      "tag": "wa-code-highlighter",
+      "title": "Customizing",
+      "source": "skills/webawesome/references/components/code-highlighter.md",
+      "original": "<wa-code-highlighter language=\"html\" class=\"code-highlighter-container\">\n  &lt;wa-badge variant=\"success\"&gt;Shipped&lt;/wa-badge&gt;\n</wa-code-highlighter>\n\n<style>\n  .code-highlighter-container::part(pre) {\n    background-color: var(--wa-color-surface-default);\n    border: var(--wa-border-width-s) var(--wa-border-style) var(--wa-color-surface-border);\n    border-radius: var(--wa-border-radius-l);\n  }\n\n  .code-highlighter-container::part(copy-button__button) {\n    color: var(--wa-color-brand-on-quiet);\n  }\n</style>",
+      "markup": "<wa-code-highlighter data-upstream-index=\"0\" language=\"html\" class=\"code-highlighter-container\">\n  &lt;wa-badge variant=\"success\"&gt;Shipped&lt;/wa-badge&gt;\n</wa-code-highlighter>\n\n",
+      "scripts": [],
+      "styles": [
+        ".code-highlighter-container::part(pre) {\n    background-color: var(--wa-color-surface-default);\n    border: var(--wa-border-width-s) var(--wa-border-style) var(--wa-color-surface-border);\n    border-radius: var(--wa-border-radius-l);\n  }\n\n  .code-highlighter-container::part(copy-button__button) {\n    color: var(--wa-color-brand-on-quiet);\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "code-highlighter-12",
+      "component": "CodeHighlighter",
+      "tag": "wa-code-highlighter",
+      "title": "Using microlighter Themes",
+      "source": "skills/webawesome/references/components/code-highlighter.md",
+      "original": "<html data-syntax-theme=\"dracula\">\n  <head>\n    <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/microlighter@2/dist/themes/dracula.css\" />\n  </head>\n  <body>\n    <wa-code-highlighter language=\"js\">\n      const fish = ['catfish', 'swordfish', 'pufferfish'];\n    </wa-code-highlighter>\n  </body>\n</html>",
+      "markup": "<html data-syntax-theme=\"dracula\">\n  <head>\n    <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/microlighter@2/dist/themes/dracula.css\" />\n  </head>\n  <body>\n    <wa-code-highlighter data-upstream-index=\"0\" language=\"js\">\n      const fish = ['catfish', 'swordfish', 'pufferfish'];\n    </wa-code-highlighter>\n  </body>\n</html>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": ["https://cdn.jsdelivr.net/npm/microlighter@2/dist/themes/dracula.css"],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "code-highlighter-13",
+      "component": "CodeHighlighter",
+      "tag": "wa-code-highlighter",
+      "title": "Using microlighter Themes",
+      "source": "skills/webawesome/references/components/code-highlighter.md",
+      "original": "<div id=\"code-highlighter__microlighter\">\n  <wa-code-highlighter language=\"js\">\n    // Count the fish in the sea\n    const fish = ['catfish', 'swordfish', 'pufferfish'];\n    console.log(`There are ${fish.length} kinds of fish`);\n  </wa-code-highlighter>\n\n  <wa-divider></wa-divider>\n\n  <wa-select label=\"Theme\" value=\"dracula\" style=\"width: 12rem\">\n    <wa-option value=\"none\">None</wa-option>\n    <wa-option value=\"cobalt2\">Cobalt2</wa-option>\n    <wa-option value=\"dracula\">Dracula</wa-option>\n    <wa-option value=\"github\">GitHub</wa-option>\n    <wa-option value=\"gruvbox\">Gruvbox</wa-option>\n    <wa-option value=\"min\">Min</wa-option>\n    <wa-option value=\"monokai\">Monokai</wa-option>\n    <wa-option value=\"night-owl\">Night Owl</wa-option>\n    <wa-option value=\"solarized-light\">Solarized Light</wa-option>\n    <wa-option value=\"tokyo-night\">Tokyo Night</wa-option>\n    <wa-option value=\"vesper\">Vesper</wa-option>\n    <wa-option value=\"vscode-plus\">VS Code Plus</wa-option>\n  </wa-select>\n</div>\n\n<script type=\"module\">\n  const container = document.getElementById('code-highlighter__microlighter');\n  const highlighter = container.querySelector('wa-code-highlighter');\n  const select = container.querySelector('wa-select');\n\n  function applyTheme(name) {\n    if (name === 'none') {\n      highlighter.removeAttribute('data-syntax-theme');\n      return;\n    }\n\n    if (!container.querySelector(`link[data-theme=\"${name}\"]`)) {\n      const link = document.createElement('link');\n      link.rel = 'stylesheet';\n      link.href = `https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/themes/${name}.css`;\n      link.dataset.theme = name;\n      container.append(link);\n    }\n\n    highlighter.setAttribute('data-syntax-theme', name);\n  }\n\n  await customElements.whenDefined('wa-select');\n  applyTheme(select.value);\n  select.addEventListener('change', () => applyTheme(select.value));\n</script>",
+      "markup": "<div id=\"code-highlighter__microlighter\">\n  <wa-code-highlighter data-upstream-index=\"0\" language=\"js\">\n    // Count the fish in the sea\n    const fish = ['catfish', 'swordfish', 'pufferfish'];\n    console.log(`There are ${fish.length} kinds of fish`);\n  </wa-code-highlighter>\n\n  <wa-divider data-upstream-index=\"1\"></wa-divider>\n\n  <wa-select data-upstream-index=\"2\" label=\"Theme\" value=\"dracula\" style=\"width: 12rem\">\n    <wa-option data-upstream-index=\"3\" value=\"none\">None</wa-option>\n    <wa-option data-upstream-index=\"4\" value=\"cobalt2\">Cobalt2</wa-option>\n    <wa-option data-upstream-index=\"5\" value=\"dracula\">Dracula</wa-option>\n    <wa-option data-upstream-index=\"6\" value=\"github\">GitHub</wa-option>\n    <wa-option data-upstream-index=\"7\" value=\"gruvbox\">Gruvbox</wa-option>\n    <wa-option data-upstream-index=\"8\" value=\"min\">Min</wa-option>\n    <wa-option data-upstream-index=\"9\" value=\"monokai\">Monokai</wa-option>\n    <wa-option data-upstream-index=\"10\" value=\"night-owl\">Night Owl</wa-option>\n    <wa-option data-upstream-index=\"11\" value=\"solarized-light\">Solarized Light</wa-option>\n    <wa-option data-upstream-index=\"12\" value=\"tokyo-night\">Tokyo Night</wa-option>\n    <wa-option data-upstream-index=\"13\" value=\"vesper\">Vesper</wa-option>\n    <wa-option data-upstream-index=\"14\" value=\"vscode-plus\">VS Code Plus</wa-option>\n  </wa-select>\n</div>\n\n",
+      "scripts": [
+        "const container = document.getElementById('code-highlighter__microlighter');\n  const highlighter = container.querySelector('wa-code-highlighter');\n  const select = container.querySelector('wa-select');\n\n  function applyTheme(name) {\n    if (name === 'none') {\n      highlighter.removeAttribute('data-syntax-theme');\n      return;\n    }\n\n    if (!container.querySelector(`link[data-theme=\"${name}\"]`)) {\n      const link = document.createElement('link');\n      link.rel = 'stylesheet';\n      link.href = `https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/themes/${name}.css`;\n      link.dataset.theme = name;\n      container.append(link);\n    }\n\n    highlighter.setAttribute('data-syntax-theme', name);\n  }\n\n  await customElements.whenDefined('wa-select');\n  applyTheme(select.value);\n  select.addEventListener('change', () => applyTheme(select.value));"
+      ],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 15
+      },
+      "externalResources": [
+        "https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/themes/${name}.css"
+      ],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "code-highlighter-14",
+      "component": "CodeHighlighter",
+      "tag": "wa-code-highlighter",
+      "title": "Providing Code Programmatically",
+      "source": "skills/webawesome/references/components/code-highlighter.md",
+      "original": "<div id=\"code-highlighter__programmatic\">\n  <wa-code-highlighter language=\"css\"></wa-code-highlighter>\n  <wa-divider></wa-divider>\n  <wa-textarea label=\"CSS\" rows=\"4\"></wa-textarea>\n</div>\n\n<script type=\"module\">\n  const container = document.getElementById('code-highlighter__programmatic');\n  const highlighter = container.querySelector('wa-code-highlighter');\n  const textarea = container.querySelector('wa-textarea');\n\n  await customElements.whenDefined('wa-textarea');\n  textarea.value = '.bookworm {\\n  font-family: var(--wa-font-family-longform);\\n}';\n  highlighter.code = textarea.value;\n\n  textarea.addEventListener('input', () => {\n    highlighter.code = textarea.value;\n  });\n</script>",
+      "markup": "<div id=\"code-highlighter__programmatic\">\n  <wa-code-highlighter data-upstream-index=\"0\" language=\"css\"></wa-code-highlighter>\n  <wa-divider data-upstream-index=\"1\"></wa-divider>\n  <wa-textarea data-upstream-index=\"2\" label=\"CSS\" rows=\"4\"></wa-textarea>\n</div>\n\n",
+      "scripts": [
+        "const container = document.getElementById('code-highlighter__programmatic');\n  const highlighter = container.querySelector('wa-code-highlighter');\n  const textarea = container.querySelector('wa-textarea');\n\n  await customElements.whenDefined('wa-textarea');\n  textarea.value = '.bookworm {\\n  font-family: var(--wa-font-family-longform);\\n}';\n  highlighter.code = textarea.value;\n\n  textarea.addEventListener('input', () => {\n    highlighter.code = textarea.value;\n  });"
+      ],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 3
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "code-highlighter-15",
+      "component": "CodeHighlighter",
+      "tag": "wa-code-highlighter",
+      "title": "Custom Grammars",
+      "source": "skills/webawesome/references/components/code-highlighter.md",
+      "original": "<wa-code-highlighter language=\"haiku\">\n  # An old silent pond\n  frog jumps into the pond 1 time\n  # Splash! Silence again\n</wa-code-highlighter>\n\n<script type=\"module\">\n  import { registerCodeGrammar } from '/dist/webawesome.js';\n\n  registerCodeGrammar('haiku', {\n    scopeName: 'source.haiku',\n    patterns: [\n      { match: '#.*$', name: 'comment.line.haiku' },\n      { match: '\\\\b(jumps|into)\\\\b', name: 'keyword.control.haiku' },\n      { match: '\\\\b\\\\d+\\\\b', name: 'constant.numeric.haiku' },\n    ],\n  });\n</script>",
+      "markup": "<wa-code-highlighter data-upstream-index=\"0\" language=\"haiku\">\n  # An old silent pond\n  frog jumps into the pond 1 time\n  # Splash! Silence again\n</wa-code-highlighter>\n\n",
+      "scripts": [
+        "import { registerCodeGrammar } from '/dist/webawesome.js';\n\n  registerCodeGrammar('haiku', {\n    scopeName: 'source.haiku',\n    patterns: [\n      { match: '#.*$', name: 'comment.line.haiku' },\n      { match: '\\\\b(jumps|into)\\\\b', name: 'keyword.control.haiku' },\n      { match: '\\\\b\\\\d+\\\\b', name: 'constant.numeric.haiku' },\n    ],\n  });"
+      ],
+      "styles": [],
+      "scriptImports": [
+        {
+          "names": ["registerCodeGrammar"],
+          "source": "/dist/webawesome.js"
+        }
+      ],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
       "id": "color-picker-1",
       "component": "ColorPicker",
       "tag": "wa-color-picker",
@@ -3671,6 +4053,459 @@
       },
       "externalResources": [],
       "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-1",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Counter",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<!-- 53 hours -->\n<wa-counter duration=\"190800000\" label=\"Time until launch\" style=\"font-size: var(--wa-font-size-2xl);\"></wa-counter>",
+      "markup": "<!-- 53 hours -->\n<wa-counter data-upstream-index=\"0\" duration=\"190800000\" label=\"Time until launch\" style=\"font-size: var(--wa-font-size-2xl);\"></wa-counter>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-2",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Date",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<wa-counter date=\"2040-01-01T00:00:00Z\" largest-unit=\"years\" label=\"Time until 2040\"></wa-counter>",
+      "markup": "<wa-counter data-upstream-index=\"0\" date=\"2040-01-01T00:00:00Z\" largest-unit=\"years\" label=\"Time until 2040\"></wa-counter>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-3",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Duration",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<!-- 25 minutes -->\n<wa-counter duration=\"1500000\" largest-unit=\"minutes\" label=\"Time left in this quiz\"></wa-counter>",
+      "markup": "<!-- 25 minutes -->\n<wa-counter data-upstream-index=\"0\" duration=\"1500000\" largest-unit=\"minutes\" label=\"Time left in this quiz\"></wa-counter>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-4",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Units",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<!-- 53 hours -->\n<div class=\"wa-stack\">\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">Largest unit is hours</span>\n    <wa-counter duration=\"190800000\" largest-unit=\"hours\" label=\"Time until the conference\"></wa-counter>\n  </div>\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">Smallest unit is hours</span>\n    <wa-counter duration=\"190800000\" smallest-unit=\"hours\" label=\"Time until the conference\"></wa-counter>\n  </div>\n</div>",
+      "markup": "<!-- 53 hours -->\n<div class=\"wa-stack\">\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">Largest unit is hours</span>\n    <wa-counter data-upstream-index=\"0\" duration=\"190800000\" largest-unit=\"hours\" label=\"Time until the conference\"></wa-counter>\n  </div>\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">Smallest unit is hours</span>\n    <wa-counter data-upstream-index=\"1\" duration=\"190800000\" smallest-unit=\"hours\" label=\"Time until the conference\"></wa-counter>\n  </div>\n</div>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 2
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-5",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Counting Up",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<!-- Web Awesome 3 release date 🎉 -->\n<wa-counter direction=\"up\" date=\"2025-12-02T00:00:00-05:00\" label=\"Time since Web Awesome 3 launched\"></wa-counter>",
+      "markup": "<!-- Web Awesome 3 release date 🎉 -->\n<wa-counter data-upstream-index=\"0\" direction=\"up\" date=\"2025-12-02T00:00:00-05:00\" label=\"Time since Web Awesome 3 launched\"></wa-counter>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-6",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Counting Up",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<wa-counter direction=\"up\" largest-unit=\"hours\" label=\"Time on this page\"></wa-counter>",
+      "markup": "<wa-counter data-upstream-index=\"0\" direction=\"up\" largest-unit=\"hours\" label=\"Time on this page\"></wa-counter>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-7",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Format",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<!-- 29 hours -->\n<div class=\"wa-stack\">\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">Long</span>\n    <wa-counter duration=\"104400000\" format=\"long\" label=\"Time until the auction closes\"></wa-counter>\n  </div>\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">Short</span>\n    <wa-counter duration=\"104400000\" format=\"short\" label=\"Time until the auction closes\"></wa-counter>\n  </div>\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">Narrow</span>\n    <wa-counter duration=\"104400000\" format=\"narrow\" label=\"Time until the auction closes\"></wa-counter>\n  </div>\n</div>",
+      "markup": "<!-- 29 hours -->\n<div class=\"wa-stack\">\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">Long</span>\n    <wa-counter data-upstream-index=\"0\" duration=\"104400000\" format=\"long\" label=\"Time until the auction closes\"></wa-counter>\n  </div>\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">Short</span>\n    <wa-counter data-upstream-index=\"1\" duration=\"104400000\" format=\"short\" label=\"Time until the auction closes\"></wa-counter>\n  </div>\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">Narrow</span>\n    <wa-counter data-upstream-index=\"2\" duration=\"104400000\" format=\"narrow\" label=\"Time until the auction closes\"></wa-counter>\n  </div>\n</div>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 3
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-8",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Unit Labels",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<!-- 95 minutes -->\n<wa-counter duration=\"5700000\" label=\"Time until the pizza arrives\" largest-unit=\"hours\">\n  <span slot=\"hours\">Hrs</span>\n  <span slot=\"minutes\">Mins</span>\n  <span slot=\"seconds\">Secs</span>\n</wa-counter>",
+      "markup": "<!-- 95 minutes -->\n<wa-counter data-upstream-index=\"0\" duration=\"5700000\" label=\"Time until the pizza arrives\" largest-unit=\"hours\">\n  <span slot=\"hours\">Hrs</span>\n  <span slot=\"minutes\">Mins</span>\n  <span slot=\"seconds\">Secs</span>\n</wa-counter>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-9",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Clock Style",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<!-- 2 hours and 15 minutes -->\n<wa-counter\n  duration=\"8100000\"\n  delimiter=\":\"\n  without-labels\n  largest-unit=\"hours\"\n  label=\"Time until the next train\"\n  style=\"font-size: var(--wa-font-size-2xl);\"\n></wa-counter>",
+      "markup": "<!-- 2 hours and 15 minutes -->\n<wa-counter data-upstream-index=\"0\"\n  duration=\"8100000\"\n  delimiter=\":\"\n  without-labels\n  largest-unit=\"hours\"\n  label=\"Time until the next train\"\n  style=\"font-size: var(--wa-font-size-2xl);\"\n></wa-counter>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-10",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Size",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<!-- 20 hours -->\n<wa-counter\n  duration=\"72000000\"\n  label=\"Time until the show starts\"\n  style=\"font-size: min(8vw, var(--wa-font-size-4xl));\"\n></wa-counter>",
+      "markup": "<!-- 20 hours -->\n<wa-counter data-upstream-index=\"0\"\n  duration=\"72000000\"\n  label=\"Time until the show starts\"\n  style=\"font-size: min(8vw, var(--wa-font-size-4xl));\"\n></wa-counter>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-11",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Localization",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<!-- 53 hours -->\n<div class=\"wa-stack\">\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">English</span>\n    <wa-counter duration=\"190800000\" lang=\"en\" label=\"Time until launch\"></wa-counter>\n  </div>\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">German</span>\n    <wa-counter duration=\"190800000\" lang=\"de\" label=\"Zeit bis zum Start\"></wa-counter>\n  </div>\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">Japanese</span>\n    <wa-counter duration=\"190800000\" lang=\"ja\" label=\"発売までの時間\"></wa-counter>\n  </div>\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">Chinese</span>\n    <wa-counter duration=\"190800000\" lang=\"zh-CN\" label=\"距离发布还有\"></wa-counter>\n  </div>\n</div>",
+      "markup": "<!-- 53 hours -->\n<div class=\"wa-stack\">\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">English</span>\n    <wa-counter data-upstream-index=\"0\" duration=\"190800000\" lang=\"en\" label=\"Time until launch\"></wa-counter>\n  </div>\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">German</span>\n    <wa-counter data-upstream-index=\"1\" duration=\"190800000\" lang=\"de\" label=\"Zeit bis zum Start\"></wa-counter>\n  </div>\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">Japanese</span>\n    <wa-counter data-upstream-index=\"2\" duration=\"190800000\" lang=\"ja\" label=\"発売までの時間\"></wa-counter>\n  </div>\n  <div class=\"wa-stack wa-gap-2xs\">\n    <span class=\"wa-caption-s\">Chinese</span>\n    <wa-counter data-upstream-index=\"3\" duration=\"190800000\" lang=\"zh-CN\" label=\"距离发布还有\"></wa-counter>\n  </div>\n</div>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 4
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-12",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Customizing",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<!-- 53 hours -->\n<wa-counter id=\"counter-tiles\" duration=\"190800000\" format=\"short\" label=\"Time until the sale ends\"></wa-counter>\n\n<style>\n  #counter-tiles::part(unit) {\n    min-inline-size: 4em;\n    padding: var(--wa-space-s);\n    border-radius: var(--wa-border-radius-m);\n    background: var(--wa-color-neutral-fill-quiet);\n  }\n\n  #counter-tiles::part(value) {\n    font-size: var(--wa-font-size-2xl);\n    font-weight: var(--wa-font-weight-bold);\n  }\n\n  #counter-tiles::part(label) {\n    color: var(--wa-color-text-quiet);\n    text-transform: uppercase;\n  }\n</style>",
+      "markup": "<!-- 53 hours -->\n<wa-counter data-upstream-index=\"0\" id=\"counter-tiles\" duration=\"190800000\" format=\"short\" label=\"Time until the sale ends\"></wa-counter>\n\n",
+      "scripts": [],
+      "styles": [
+        "#counter-tiles::part(unit) {\n    min-inline-size: 4em;\n    padding: var(--wa-space-s);\n    border-radius: var(--wa-border-radius-m);\n    background: var(--wa-color-neutral-fill-quiet);\n  }\n\n  #counter-tiles::part(value) {\n    font-size: var(--wa-font-size-2xl);\n    font-weight: var(--wa-font-weight-bold);\n  }\n\n  #counter-tiles::part(label) {\n    color: var(--wa-color-text-quiet);\n    text-transform: uppercase;\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-13",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Customizing",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<!-- 53 hours -->\n<wa-callout variant=\"brand\" appearance=\"accent\">\n  <wa-icon slot=\"icon\" name=\"clock\"></wa-icon>\n  <div class=\"wa-split\">\n    <strong>Launch day is almost here</strong>\n    <wa-counter duration=\"190800000\" label=\"Time until launch\"></wa-counter>\n  </div>\n</wa-callout>",
+      "markup": "<!-- 53 hours -->\n<wa-callout data-upstream-index=\"0\" variant=\"brand\" appearance=\"accent\">\n  <wa-icon data-upstream-index=\"1\" slot=\"icon\" name=\"clock\"></wa-icon>\n  <div class=\"wa-split\">\n    <strong>Launch day is almost here</strong>\n    <wa-counter data-upstream-index=\"2\" duration=\"190800000\" label=\"Time until launch\"></wa-counter>\n  </div>\n</wa-callout>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 3
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-14",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Inline",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<!-- 53 hours -->\n<p id=\"counter-inline\">\n  The sale ends in\n  <wa-counter duration=\"190800000\" format=\"narrow\" label=\"Time until the sale ends\"></wa-counter>, so order soon.\n</p>\n\n<style>\n  #counter-inline wa-counter {\n    gap: 0.35em;\n  }\n\n  #counter-inline wa-counter::part(unit) {\n    flex-direction: row;\n    align-items: baseline;\n  }\n\n  #counter-inline wa-counter::part(label) {\n    font-size: inherit;\n  }\n</style>",
+      "markup": "<!-- 53 hours -->\n<p id=\"counter-inline\">\n  The sale ends in\n  <wa-counter data-upstream-index=\"0\" duration=\"190800000\" format=\"narrow\" label=\"Time until the sale ends\"></wa-counter>, so order soon.\n</p>\n\n",
+      "scripts": [],
+      "styles": [
+        "#counter-inline wa-counter {\n    gap: 0.35em;\n  }\n\n  #counter-inline wa-counter::part(unit) {\n    flex-direction: row;\n    align-items: baseline;\n  }\n\n  #counter-inline wa-counter::part(label) {\n    font-size: inherit;\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-15",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Sale Banner",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<!-- 4 days -->\n<wa-card id=\"counter-sale\">\n  <div class=\"wa-stack wa-align-items-center\">\n    <wa-badge variant=\"brand\" pill>Spring Sale</wa-badge>\n    <div class=\"wa-heading-xl\">40% Off Every Plan</div>\n    <p class=\"wa-color-text-quiet\">\n      Lock in the discount for your first year. The price goes back up when the clock runs out.\n    </p>\n    <wa-counter duration=\"345600000\" label=\"Time until the sale ends\"></wa-counter>\n    <wa-button variant=\"brand\">Claim Your Discount</wa-button>\n  </div>\n</wa-card>\n\n<style>\n  #counter-sale {\n    text-align: center;\n  }\n\n  #counter-sale wa-counter::part(unit) {\n    min-inline-size: 4em;\n    padding: var(--wa-space-s);\n    border-radius: var(--wa-border-radius-m);\n    background: var(--wa-color-brand-fill-quiet);\n    color: var(--wa-color-brand-on-quiet);\n  }\n\n  #counter-sale wa-counter::part(value) {\n    font-size: var(--wa-font-size-2xl);\n    font-weight: var(--wa-font-weight-bold);\n  }\n</style>",
+      "markup": "<!-- 4 days -->\n<wa-card data-upstream-index=\"0\" id=\"counter-sale\">\n  <div class=\"wa-stack wa-align-items-center\">\n    <wa-badge data-upstream-index=\"1\" variant=\"brand\" pill>Spring Sale</wa-badge>\n    <div class=\"wa-heading-xl\">40% Off Every Plan</div>\n    <p class=\"wa-color-text-quiet\">\n      Lock in the discount for your first year. The price goes back up when the clock runs out.\n    </p>\n    <wa-counter data-upstream-index=\"2\" duration=\"345600000\" label=\"Time until the sale ends\"></wa-counter>\n    <wa-button data-upstream-index=\"3\" variant=\"brand\">Claim Your Discount</wa-button>\n  </div>\n</wa-card>\n\n",
+      "scripts": [],
+      "styles": [
+        "#counter-sale {\n    text-align: center;\n  }\n\n  #counter-sale wa-counter::part(unit) {\n    min-inline-size: 4em;\n    padding: var(--wa-space-s);\n    border-radius: var(--wa-border-radius-m);\n    background: var(--wa-color-brand-fill-quiet);\n    color: var(--wa-color-brand-on-quiet);\n  }\n\n  #counter-sale wa-counter::part(value) {\n    font-size: var(--wa-font-size-2xl);\n    font-weight: var(--wa-font-weight-bold);\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 4
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-16",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Formatting the Value",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<!-- 53 hours -->\n<wa-counter id=\"counter-formatter\" duration=\"190800000\" label=\"Time until the next episode\"></wa-counter>\n\n<script>\n  const counter = document.getElementById('counter-formatter');\n\n  // Show days without padding\n  counter.valueFormatter = (value, unit) => (unit === 'days' ? String(value) : String(value).padStart(2, '0'));\n</script>",
+      "markup": "<!-- 53 hours -->\n<wa-counter data-upstream-index=\"0\" id=\"counter-formatter\" duration=\"190800000\" label=\"Time until the next episode\"></wa-counter>\n\n",
+      "scripts": [
+        "const counter = document.getElementById('counter-formatter');\n\n  // Show days without padding\n  counter.valueFormatter = (value, unit) => (unit === 'days' ? String(value) : String(value).padStart(2, '0'));"
+      ],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-17",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Pausing",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<!-- 25 minutes -->\n<div id=\"counter-pausing\">\n  <wa-counter duration=\"1500000\" largest-unit=\"minutes\" label=\"Time left in this focus session\"></wa-counter>\n\n  <wa-divider></wa-divider>\n\n  <wa-switch>Pause</wa-switch>\n</div>\n\n<script>\n  const container = document.getElementById('counter-pausing');\n  const counter = container.querySelector('wa-counter');\n  const toggle = container.querySelector('wa-switch');\n\n  toggle.addEventListener('change', () => (counter.paused = toggle.checked));\n</script>",
+      "markup": "<!-- 25 minutes -->\n<div id=\"counter-pausing\">\n  <wa-counter data-upstream-index=\"0\" duration=\"1500000\" largest-unit=\"minutes\" label=\"Time left in this focus session\"></wa-counter>\n\n  <wa-divider data-upstream-index=\"1\"></wa-divider>\n\n  <wa-switch data-upstream-index=\"2\">Pause</wa-switch>\n</div>\n\n",
+      "scripts": [
+        "const container = document.getElementById('counter-pausing');\n  const counter = container.querySelector('wa-counter');\n  const toggle = container.querySelector('wa-switch');\n\n  toggle.addEventListener('change', () => (counter.paused = toggle.checked));"
+      ],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 3
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-18",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Finished Content",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<div id=\"counter-finished\">\n  <wa-counter largest-unit=\"seconds\" label=\"Time until the sale ends\">\n    <strong slot=\"finished\">The sale has ended.</strong>\n  </wa-counter>\n\n  <wa-divider></wa-divider>\n\n  <wa-button>Run Again</wa-button>\n</div>\n\n<script>\n  const container = document.getElementById('counter-finished');\n  const counter = container.querySelector('wa-counter');\n\n  function start() {\n    counter.date = new Date(Date.now() + 10 * 1000);\n  }\n\n  container.querySelector('wa-button').addEventListener('click', start);\n  start();\n</script>",
+      "markup": "<div id=\"counter-finished\">\n  <wa-counter data-upstream-index=\"0\" largest-unit=\"seconds\" label=\"Time until the sale ends\">\n    <strong slot=\"finished\">The sale has ended.</strong>\n  </wa-counter>\n\n  <wa-divider data-upstream-index=\"1\"></wa-divider>\n\n  <wa-button data-upstream-index=\"2\">Run Again</wa-button>\n</div>\n\n",
+      "scripts": [
+        "const container = document.getElementById('counter-finished');\n  const counter = container.querySelector('wa-counter');\n\n  function start() {\n    counter.date = new Date(Date.now() + 10 * 1000);\n  }\n\n  container.querySelector('wa-button').addEventListener('click', start);\n  start();"
+      ],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 3
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "counter-19",
+      "component": "Counter",
+      "tag": "wa-counter",
+      "title": "Reacting to Completion",
+      "source": "skills/webawesome/references/components/counter.md",
+      "original": "<div id=\"counter-finish\">\n  <div class=\"wa-cluster\">\n    <wa-counter largest-unit=\"seconds\" label=\"Time until liftoff\"></wa-counter>\n    <span role=\"status\"></span>\n  </div>\n\n  <wa-divider></wa-divider>\n\n  <wa-button>Run Again</wa-button>\n</div>\n\n<style>\n  #counter-finish wa-counter:state(finished) {\n    color: var(--wa-color-success-on-quiet);\n    font-weight: var(--wa-font-weight-bold);\n  }\n</style>\n\n<script>\n  const container = document.getElementById('counter-finish');\n  const counter = container.querySelector('wa-counter');\n  const message = container.querySelector('[role=\"status\"]');\n\n  function start() {\n    counter.date = new Date(Date.now() + 10 * 1000);\n    message.textContent = '';\n  }\n\n  counter.addEventListener('wa-finish', () => (message.textContent = 'We have liftoff.'));\n  container.querySelector('wa-button').addEventListener('click', start);\n  start();\n</script>",
+      "markup": "<div id=\"counter-finish\">\n  <div class=\"wa-cluster\">\n    <wa-counter data-upstream-index=\"0\" largest-unit=\"seconds\" label=\"Time until liftoff\"></wa-counter>\n    <span role=\"status\"></span>\n  </div>\n\n  <wa-divider data-upstream-index=\"1\"></wa-divider>\n\n  <wa-button data-upstream-index=\"2\">Run Again</wa-button>\n</div>\n\n\n\n",
+      "scripts": [
+        "const container = document.getElementById('counter-finish');\n  const counter = container.querySelector('wa-counter');\n  const message = container.querySelector('[role=\"status\"]');\n\n  function start() {\n    counter.date = new Date(Date.now() + 10 * 1000);\n    message.textContent = '';\n  }\n\n  counter.addEventListener('wa-finish', () => (message.textContent = 'We have liftoff.'));\n  container.querySelector('wa-button').addEventListener('click', start);\n  start();"
+      ],
+      "styles": [
+        "#counter-finish wa-counter:state(finished) {\n    color: var(--wa-color-success-on-quiet);\n    font-weight: var(--wa-font-weight-bold);\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 3
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
       "limitations": [],
       "inputAdaptation": null
     },
@@ -7398,6 +8233,576 @@
       "inputAdaptation": null
     },
     {
+      "id": "lightbox-1",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Lightbox",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox class=\"wa-grid lightbox-overview\" label=\"Landscape photos\">\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    caption=\"Sunlight breaking over the mountains. Photo by Adam Kool on Unsplash.\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    caption=\"A river winding through an evergreen forest. Photo by Luca Bravo on Unsplash.\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    caption=\"Sunset over a lavender field. Photo by Leonard Cotte on Unsplash.\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=1600&h=1067&fit=crop&q=80\"\n    caption=\"Evening light across a field of grass. Photo by Sapan Patel on Unsplash.\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=480&h=320&fit=crop&q=60\"\n      alt=\"A field of grass with the sun setting in the background\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n<style>\n  .lightbox-overview {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }\n</style>",
+      "markup": "<wa-lightbox data-upstream-index=\"0\" class=\"wa-grid lightbox-overview\" label=\"Landscape photos\">\n  <wa-lightbox-item data-upstream-index=\"1\"\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    caption=\"Sunlight breaking over the mountains. Photo by Adam Kool on Unsplash.\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"2\"\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    caption=\"A river winding through an evergreen forest. Photo by Luca Bravo on Unsplash.\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"3\"\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    caption=\"Sunset over a lavender field. Photo by Leonard Cotte on Unsplash.\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"4\"\n    src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=1600&h=1067&fit=crop&q=80\"\n    caption=\"Evening light across a field of grass. Photo by Sapan Patel on Unsplash.\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=480&h=320&fit=crop&q=60\"\n      alt=\"A field of grass with the sun setting in the background\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n",
+      "scripts": [],
+      "styles": [
+        ".lightbox-overview {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 5
+      },
+      "externalResources": [
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=480&h=320&fit=crop&q=60"
+      ],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "lightbox-2",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Caption",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox class=\"wa-grid lightbox-caption\" label=\"Landscape photos\">\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n    caption=\"Sunlight breaking over the mountains. Photo by Adam Kool on Unsplash.\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n    caption=\"A river winding through an evergreen forest. Photo by Luca Bravo on Unsplash.\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n    caption=\"Sunset over a lavender field. Photo by Leonard Cotte on Unsplash.\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n<style>\n  .lightbox-caption {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }\n</style>",
+      "markup": "<wa-lightbox data-upstream-index=\"0\" class=\"wa-grid lightbox-caption\" label=\"Landscape photos\">\n  <wa-lightbox-item data-upstream-index=\"1\"\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n    caption=\"Sunlight breaking over the mountains. Photo by Adam Kool on Unsplash.\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"2\"\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n    caption=\"A river winding through an evergreen forest. Photo by Luca Bravo on Unsplash.\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"3\"\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n    caption=\"Sunset over a lavender field. Photo by Leonard Cotte on Unsplash.\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n",
+      "scripts": [],
+      "styles": [
+        ".lightbox-caption {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 4
+      },
+      "externalResources": [
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60"
+      ],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "lightbox-3",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Thumbnails",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox class=\"wa-grid lightbox-thumbnails\" label=\"Landscape photos\" with-thumbnails>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=480&h=320&fit=crop&q=60\"\n      alt=\"A field of grass with the sun setting in the background\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=480&h=320&fit=crop&q=60\"\n      alt=\"A scenic view of a mountain with clouds rolling in\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n<style>\n  .lightbox-thumbnails {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }\n</style>",
+      "markup": "<wa-lightbox data-upstream-index=\"0\" class=\"wa-grid lightbox-thumbnails\" label=\"Landscape photos\" with-thumbnails>\n  <wa-lightbox-item data-upstream-index=\"1\"\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"2\"\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"3\"\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"4\"\n    src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=480&h=320&fit=crop&q=60\"\n      alt=\"A field of grass with the sun setting in the background\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"5\"\n    src=\"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=480&h=320&fit=crop&q=60\"\n      alt=\"A scenic view of a mountain with clouds rolling in\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n",
+      "scripts": [],
+      "styles": [
+        ".lightbox-thumbnails {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 6
+      },
+      "externalResources": [
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=480&h=320&fit=crop&q=60"
+      ],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "lightbox-4",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Loop",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox class=\"wa-grid lightbox-loop\" label=\"Landscape photos\" loop>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n<style>\n  .lightbox-loop {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }\n</style>",
+      "markup": "<wa-lightbox data-upstream-index=\"0\" class=\"wa-grid lightbox-loop\" label=\"Landscape photos\" loop>\n  <wa-lightbox-item data-upstream-index=\"1\"\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"2\"\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"3\"\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n",
+      "scripts": [],
+      "styles": [
+        ".lightbox-loop {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 4
+      },
+      "externalResources": [
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60"
+      ],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "lightbox-5",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Hiding Controls",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox class=\"wa-grid lightbox-controls\" label=\"Landscape photos\" without-counter without-zoom>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n<style>\n  .lightbox-controls {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }\n</style>",
+      "markup": "<wa-lightbox data-upstream-index=\"0\" class=\"wa-grid lightbox-controls\" label=\"Landscape photos\" without-counter without-zoom>\n  <wa-lightbox-item data-upstream-index=\"1\"\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"2\"\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"3\"\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n",
+      "scripts": [],
+      "styles": [
+        ".lightbox-controls {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 4
+      },
+      "externalResources": [
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60"
+      ],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "lightbox-6",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Image Dimensions",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox class=\"wa-grid lightbox-dimensions\" label=\"Landscape photos\">\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=1067&h=1600&fit=crop&q=80\"\n    caption=\"Evening light across a field of grass. Photo by Sapan Patel on Unsplash.\"\n    width=\"1067\"\n    height=\"1600\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=320&h=480&fit=crop&q=60\"\n      alt=\"A field of grass with the sun setting in the background\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&h=900&fit=crop&q=80\"\n    caption=\"Clouds rolling in over the mountains. Photo by V2osk on Unsplash.\"\n    width=\"1600\"\n    height=\"900\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=480&h=270&fit=crop&q=60\"\n      alt=\"A scenic view of a mountain with clouds rolling in\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    caption=\"Sunset over a lavender field. Photo by Leonard Cotte on Unsplash.\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n<style>\n  .lightbox-dimensions {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }\n</style>",
+      "markup": "<wa-lightbox data-upstream-index=\"0\" class=\"wa-grid lightbox-dimensions\" label=\"Landscape photos\">\n  <wa-lightbox-item data-upstream-index=\"1\"\n    src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=1067&h=1600&fit=crop&q=80\"\n    caption=\"Evening light across a field of grass. Photo by Sapan Patel on Unsplash.\"\n    width=\"1067\"\n    height=\"1600\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=320&h=480&fit=crop&q=60\"\n      alt=\"A field of grass with the sun setting in the background\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"2\"\n    src=\"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&h=900&fit=crop&q=80\"\n    caption=\"Clouds rolling in over the mountains. Photo by V2osk on Unsplash.\"\n    width=\"1600\"\n    height=\"900\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=480&h=270&fit=crop&q=60\"\n      alt=\"A scenic view of a mountain with clouds rolling in\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"3\"\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    caption=\"Sunset over a lavender field. Photo by Leonard Cotte on Unsplash.\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n",
+      "scripts": [],
+      "styles": [
+        ".lightbox-dimensions {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 4
+      },
+      "externalResources": [
+        "https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=1067&h=1600&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=320&h=480&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&h=900&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=480&h=270&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60"
+      ],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "lightbox-7",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Responsive Images",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox-item src=\"photo-1600.jpg\" srcset=\"photo-1600.jpg 1600w, photo-3200.jpg 3200w\" width=\"3200\" height=\"2134\">\n  <img src=\"photo-thumbnail.jpg\" alt=\"...\" />\n</wa-lightbox-item>",
+      "markup": "<wa-lightbox-item data-upstream-index=\"0\" src=\"photo-1600.jpg\" srcset=\"photo-1600.jpg 1600w, photo-3200.jpg 3200w\" width=\"3200\" height=\"2134\">\n  <img src=\"photo-thumbnail.jpg\" alt=\"...\" />\n</wa-lightbox-item>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "lightbox-8",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Video",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox class=\"wa-grid lightbox-video\" label=\"Photos and videos\">\n  <wa-lightbox-item\n    type=\"video\"\n    src=\"https://uploads.webawesome.com/dog-with-glasses.mp4\"\n    caption=\"A dog wearing glasses\"\n    width=\"3840\"\n    height=\"2160\"\n  >\n    <img src=\"/assets/images/dog-with-glasses.jpg\" alt=\"A dog wearing glasses\" />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n<style>\n  .lightbox-video {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }\n</style>",
+      "markup": "<wa-lightbox data-upstream-index=\"0\" class=\"wa-grid lightbox-video\" label=\"Photos and videos\">\n  <wa-lightbox-item data-upstream-index=\"1\"\n    type=\"video\"\n    src=\"https://uploads.webawesome.com/dog-with-glasses.mp4\"\n    caption=\"A dog wearing glasses\"\n    width=\"3840\"\n    height=\"2160\"\n  >\n    <img src=\"/assets/images/dog-with-glasses.jpg\" alt=\"A dog wearing glasses\" />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"2\"\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"3\"\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n",
+      "scripts": [],
+      "styles": [
+        ".lightbox-video {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 4
+      },
+      "externalResources": [
+        "https://uploads.webawesome.com/dog-with-glasses.mp4",
+        "/assets/images/dog-with-glasses.jpg",
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60"
+      ],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "lightbox-9",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Custom Content",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox class=\"wa-grid lightbox-content\" label=\"Photos\">\n  <wa-lightbox-item width=\"1200\" height=\"800\" caption=\"Drag the divider to compare\">\n    <img\n      src=\"https://images.unsplash.com/photo-1517331156700-3c241d2b4d83?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=480&h=320&q=60\"\n      alt=\"Kittens in a basket looking around\"\n    />\n    <template>\n      <wa-comparison>\n        <img\n          slot=\"before\"\n          src=\"https://images.unsplash.com/photo-1517331156700-3c241d2b4d83?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1200&h=800&q=80&sat=-100&bri=-5\"\n          alt=\"Grayscale version of kittens in a basket looking around\"\n        />\n        <img\n          slot=\"after\"\n          src=\"https://images.unsplash.com/photo-1517331156700-3c241d2b4d83?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1200&h=800&q=80\"\n          alt=\"Color version of kittens in a basket looking around\"\n        />\n      </wa-comparison>\n    </template>\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n<style>\n  .lightbox-content {\n    --min-column-size: 8rem;\n\n    wa-lightbox-item > img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n\n    wa-comparison img {\n      display: block;\n      width: 100%;\n      height: 100%;\n      object-fit: cover;\n    }\n  }\n</style>",
+      "markup": "<wa-lightbox data-upstream-index=\"0\" class=\"wa-grid lightbox-content\" label=\"Photos\">\n  <wa-lightbox-item data-upstream-index=\"1\" width=\"1200\" height=\"800\" caption=\"Drag the divider to compare\">\n    <img\n      src=\"https://images.unsplash.com/photo-1517331156700-3c241d2b4d83?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=480&h=320&q=60\"\n      alt=\"Kittens in a basket looking around\"\n    />\n    <template>\n      <wa-comparison>\n        <img\n          slot=\"before\"\n          src=\"https://images.unsplash.com/photo-1517331156700-3c241d2b4d83?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1200&h=800&q=80&sat=-100&bri=-5\"\n          alt=\"Grayscale version of kittens in a basket looking around\"\n        />\n        <img\n          slot=\"after\"\n          src=\"https://images.unsplash.com/photo-1517331156700-3c241d2b4d83?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1200&h=800&q=80\"\n          alt=\"Color version of kittens in a basket looking around\"\n        />\n      </wa-comparison>\n    </template>\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"2\"\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"3\"\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n",
+      "scripts": [],
+      "styles": [
+        ".lightbox-content {\n    --min-column-size: 8rem;\n\n    wa-lightbox-item > img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n\n    wa-comparison img {\n      display: block;\n      width: 100%;\n      height: 100%;\n      object-fit: cover;\n    }\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 4
+      },
+      "externalResources": [
+        "https://images.unsplash.com/photo-1517331156700-3c241d2b4d83?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=480&h=320&q=60",
+        "https://images.unsplash.com/photo-1517331156700-3c241d2b4d83?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1200&h=800&q=80&sat=-100&bri=-5",
+        "https://images.unsplash.com/photo-1517331156700-3c241d2b4d83?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1200&h=800&q=80",
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60"
+      ],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "lightbox-10",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Custom Content",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox-item type=\"video\" width=\"1920\" height=\"1080\">\n  <img src=\"poster.jpg\" alt=\"...\" />\n  <template>\n    <wa-video poster=\"poster.jpg\">\n      <source src=\"video.mp4\" type=\"video/mp4\" />\n    </wa-video>\n  </template>\n</wa-lightbox-item>",
+      "markup": "<wa-lightbox-item data-upstream-index=\"0\" type=\"video\" width=\"1920\" height=\"1080\">\n  <img src=\"poster.jpg\" alt=\"...\" />\n  <template>\n    <wa-video poster=\"poster.jpg\">\n      <source src=\"video.mp4\" type=\"video/mp4\" />\n    </wa-video>\n  </template>\n</wa-lightbox-item>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 1
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "lightbox-11",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Single Image",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox class=\"lightbox-single\" label=\"Lavender field photo\">\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=3600&h=2400&fit=crop&q=80\"\n    caption=\"Sunset over a lavender field. Photo by Leonard Cotte on Unsplash.\"\n    width=\"3600\"\n    height=\"2400\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n<style>\n  .lightbox-single img {\n    width: 100%;\n    max-width: 24rem;\n    aspect-ratio: 3 / 2;\n    border-radius: var(--wa-border-radius-m);\n    object-fit: cover;\n  }\n</style>",
+      "markup": "<wa-lightbox data-upstream-index=\"0\" class=\"lightbox-single\" label=\"Lavender field photo\">\n  <wa-lightbox-item data-upstream-index=\"1\"\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=3600&h=2400&fit=crop&q=80\"\n    caption=\"Sunset over a lavender field. Photo by Leonard Cotte on Unsplash.\"\n    width=\"3600\"\n    height=\"2400\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n",
+      "scripts": [],
+      "styles": [
+        ".lightbox-single img {\n    width: 100%;\n    max-width: 24rem;\n    aspect-ratio: 3 / 2;\n    border-radius: var(--wa-border-radius-m);\n    object-fit: cover;\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 2
+      },
+      "externalResources": [
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=3600&h=2400&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60"
+      ],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "lightbox-12",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Images in an Article",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox class=\"lightbox-article\" label=\"Photos from the valley\">\n  <article>\n    <p>\n      We set out early, while the valley floor was still in shadow and the cliffs were only starting to catch the light.\n    </p>\n\n    <figure>\n      <wa-lightbox-item\n        src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n        width=\"1600\"\n        height=\"1067\"\n        caption=\"First light on the cliffs\"\n      >\n        <img\n          src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n          alt=\"The sun shines on the mountains and trees\"\n        />\n      </wa-lightbox-item>\n      <figcaption>First light on the cliffs</figcaption>\n    </figure>\n\n    <p>\n      By midday the trail had dropped down to the river, where the water was clear enough to count the stones on the\n      bottom. The <a href=\"https://unsplash.com/\">photos</a> don't do it justice.\n    </p>\n\n    <figure>\n      <wa-lightbox-item\n        src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n        width=\"1600\"\n        height=\"1067\"\n        caption=\"The river below the trail\"\n      >\n        <img\n          src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n          alt=\"A river winding through an evergreen forest\"\n        />\n      </wa-lightbox-item>\n      <figcaption>The river below the trail</figcaption>\n    </figure>\n  </article>\n</wa-lightbox>\n\n<style>\n  .lightbox-article {\n    max-width: 32rem;\n\n    figure {\n      margin: var(--wa-space-l) 0;\n    }\n\n    img {\n      width: 100%;\n      border-radius: var(--wa-border-radius-m);\n    }\n\n    figcaption {\n      margin-block-start: var(--wa-space-xs);\n      color: var(--wa-color-text-quiet);\n      font-size: var(--wa-font-size-s);\n    }\n  }\n</style>",
+      "markup": "<wa-lightbox data-upstream-index=\"0\" class=\"lightbox-article\" label=\"Photos from the valley\">\n  <article>\n    <p>\n      We set out early, while the valley floor was still in shadow and the cliffs were only starting to catch the light.\n    </p>\n\n    <figure>\n      <wa-lightbox-item data-upstream-index=\"1\"\n        src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n        width=\"1600\"\n        height=\"1067\"\n        caption=\"First light on the cliffs\"\n      >\n        <img\n          src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n          alt=\"The sun shines on the mountains and trees\"\n        />\n      </wa-lightbox-item>\n      <figcaption>First light on the cliffs</figcaption>\n    </figure>\n\n    <p>\n      By midday the trail had dropped down to the river, where the water was clear enough to count the stones on the\n      bottom. The <a href=\"https://unsplash.com/\">photos</a> don't do it justice.\n    </p>\n\n    <figure>\n      <wa-lightbox-item data-upstream-index=\"2\"\n        src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n        width=\"1600\"\n        height=\"1067\"\n        caption=\"The river below the trail\"\n      >\n        <img\n          src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n          alt=\"A river winding through an evergreen forest\"\n        />\n      </wa-lightbox-item>\n      <figcaption>The river below the trail</figcaption>\n    </figure>\n  </article>\n</wa-lightbox>\n\n",
+      "scripts": [],
+      "styles": [
+        ".lightbox-article {\n    max-width: 32rem;\n\n    figure {\n      margin: var(--wa-space-l) 0;\n    }\n\n    img {\n      width: 100%;\n      border-radius: var(--wa-border-radius-m);\n    }\n\n    figcaption {\n      margin-block-start: var(--wa-space-xs);\n      color: var(--wa-color-text-quiet);\n      font-size: var(--wa-font-size-s);\n    }\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 3
+      },
+      "externalResources": [
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60",
+        "https://unsplash.com/",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60"
+      ],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "lightbox-13",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Items Without Thumbnails",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox id=\"lightbox-hidden\" class=\"lightbox-hidden\" label=\"Landscape photos\" with-thumbnails>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    thumbnail=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n    alt=\"A river winding through an evergreen forest\"\n    width=\"1600\"\n    height=\"1067\"\n  ></wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    thumbnail=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n    alt=\"The sun is setting over a lavender field\"\n    width=\"1600\"\n    height=\"1067\"\n  ></wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=1600&h=1067&fit=crop&q=80\"\n    thumbnail=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=480&h=320&fit=crop&q=60\"\n    alt=\"A field of grass with the sun setting in the background\"\n    width=\"1600\"\n    height=\"1067\"\n  ></wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&h=1067&fit=crop&q=80\"\n    thumbnail=\"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=480&h=320&fit=crop&q=60\"\n    alt=\"A scenic view of a mountain with clouds rolling in\"\n    width=\"1600\"\n    height=\"1067\"\n  ></wa-lightbox-item>\n\n  <wa-button size=\"small\" class=\"view-all\" data-lightbox=\"open lightbox-hidden\">\n    <wa-icon slot=\"start\" name=\"images\"></wa-icon>\n    View all 5 photos\n  </wa-button>\n</wa-lightbox>\n\n<style>\n  .lightbox-hidden {\n    position: relative;\n    max-width: 24rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 3 / 2;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n\n    .view-all {\n      position: absolute;\n      inset-block-end: var(--wa-space-s);\n      inset-inline-end: var(--wa-space-s);\n    }\n  }\n</style>",
+      "markup": "<wa-lightbox data-upstream-index=\"0\" id=\"lightbox-hidden\" class=\"lightbox-hidden\" label=\"Landscape photos\" with-thumbnails>\n  <wa-lightbox-item data-upstream-index=\"1\"\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"2\"\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    thumbnail=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n    alt=\"A river winding through an evergreen forest\"\n    width=\"1600\"\n    height=\"1067\"\n  ></wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"3\"\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    thumbnail=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n    alt=\"The sun is setting over a lavender field\"\n    width=\"1600\"\n    height=\"1067\"\n  ></wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"4\"\n    src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=1600&h=1067&fit=crop&q=80\"\n    thumbnail=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=480&h=320&fit=crop&q=60\"\n    alt=\"A field of grass with the sun setting in the background\"\n    width=\"1600\"\n    height=\"1067\"\n  ></wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"5\"\n    src=\"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&h=1067&fit=crop&q=80\"\n    thumbnail=\"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=480&h=320&fit=crop&q=60\"\n    alt=\"A scenic view of a mountain with clouds rolling in\"\n    width=\"1600\"\n    height=\"1067\"\n  ></wa-lightbox-item>\n\n  <wa-button data-upstream-index=\"6\" size=\"small\" class=\"view-all\" data-lightbox=\"open lightbox-hidden\">\n    <wa-icon data-upstream-index=\"7\" slot=\"start\" name=\"images\"></wa-icon>\n    View all 5 photos\n  </wa-button>\n</wa-lightbox>\n\n",
+      "scripts": [],
+      "styles": [
+        ".lightbox-hidden {\n    position: relative;\n    max-width: 24rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 3 / 2;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n\n    .view-all {\n      position: absolute;\n      inset-block-end: var(--wa-space-s);\n      inset-inline-end: var(--wa-space-s);\n    }\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 8
+      },
+      "externalResources": [
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=480&h=320&fit=crop&q=60"
+      ],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "lightbox-14",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Customizing",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox class=\"wa-grid lightbox-styled\" label=\"Landscape photos\" with-thumbnails loop>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n    caption=\"First light in the valley\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n    caption=\"Where the river slows down\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n    caption=\"Lavender at golden hour\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n    caption=\"The last of the evening sun\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=480&h=320&fit=crop&q=60\"\n      alt=\"A field of grass with the sun setting in the background\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n<style>\n  .lightbox-styled {\n    --min-column-size: 8rem;\n    --backdrop-color: color-mix(in oklab, var(--wa-color-surface-default) 30%, transparent);\n    --backdrop-filter: blur(40px) saturate(180%);\n    --controls-color: var(--wa-color-text-normal);\n    --controls-background: color-mix(in oklab, var(--wa-color-surface-raised) 70%, transparent);\n    --media-border-radius: var(--wa-border-radius-l);\n    --thumbnail-size: 3rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-l);\n      object-fit: cover;\n    }\n\n    &::part(counter),\n    &::part(thumbnails) {\n      border: solid 1px color-mix(in oklab, var(--controls-color) 12%, transparent);\n      background: var(--controls-background);\n      backdrop-filter: blur(20px) saturate(180%);\n    }\n\n    &::part(counter) {\n      padding: var(--wa-space-2xs) var(--wa-space-s);\n      border-radius: var(--wa-border-radius-pill);\n      font-size: var(--wa-font-size-s);\n      font-variant-numeric: tabular-nums;\n      font-weight: var(--wa-font-weight-semibold);\n    }\n\n    &::part(caption) {\n      font-size: var(--wa-font-size-s);\n      font-weight: var(--wa-font-weight-semibold);\n      letter-spacing: -0.01em;\n    }\n\n    &::part(thumbnails) {\n      padding: var(--wa-space-xs);\n      border-radius: calc(var(--wa-border-radius-m) + var(--wa-space-xs));\n    }\n\n    &::part(thumbnail) {\n      border-radius: var(--wa-border-radius-m);\n    }\n  }\n</style>",
+      "markup": "<wa-lightbox data-upstream-index=\"0\" class=\"wa-grid lightbox-styled\" label=\"Landscape photos\" with-thumbnails loop>\n  <wa-lightbox-item data-upstream-index=\"1\"\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n    caption=\"First light in the valley\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"2\"\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n    caption=\"Where the river slows down\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"3\"\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n    caption=\"Lavender at golden hour\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"4\"\n    src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n    caption=\"The last of the evening sun\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=480&h=320&fit=crop&q=60\"\n      alt=\"A field of grass with the sun setting in the background\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n",
+      "scripts": [],
+      "styles": [
+        ".lightbox-styled {\n    --min-column-size: 8rem;\n    --backdrop-color: color-mix(in oklab, var(--wa-color-surface-default) 30%, transparent);\n    --backdrop-filter: blur(40px) saturate(180%);\n    --controls-color: var(--wa-color-text-normal);\n    --controls-background: color-mix(in oklab, var(--wa-color-surface-raised) 70%, transparent);\n    --media-border-radius: var(--wa-border-radius-l);\n    --thumbnail-size: 3rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-l);\n      object-fit: cover;\n    }\n\n    &::part(counter),\n    &::part(thumbnails) {\n      border: solid 1px color-mix(in oklab, var(--controls-color) 12%, transparent);\n      background: var(--controls-background);\n      backdrop-filter: blur(20px) saturate(180%);\n    }\n\n    &::part(counter) {\n      padding: var(--wa-space-2xs) var(--wa-space-s);\n      border-radius: var(--wa-border-radius-pill);\n      font-size: var(--wa-font-size-s);\n      font-variant-numeric: tabular-nums;\n      font-weight: var(--wa-font-weight-semibold);\n    }\n\n    &::part(caption) {\n      font-size: var(--wa-font-size-s);\n      font-weight: var(--wa-font-weight-semibold);\n      letter-spacing: -0.01em;\n    }\n\n    &::part(thumbnails) {\n      padding: var(--wa-space-xs);\n      border-radius: calc(var(--wa-border-radius-m) + var(--wa-space-xs));\n    }\n\n    &::part(thumbnail) {\n      border-radius: var(--wa-border-radius-m);\n    }\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 5
+      },
+      "externalResources": [
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?w=480&h=320&fit=crop&q=60"
+      ],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "lightbox-15",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Opening & Closing Declaratively",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox id=\"lightbox-declarative\" class=\"wa-grid lightbox-declarative\" label=\"Landscape photos\">\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    id=\"lightbox-declarative-lavender\"\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n\n  <wa-button slot=\"actions\" data-lightbox=\"close\">Done</wa-button>\n</wa-lightbox>\n\n<div class=\"wa-cluster\">\n  <wa-button data-lightbox=\"open lightbox-declarative\">View all photos</wa-button>\n  <wa-button data-lightbox=\"open lightbox-declarative lightbox-declarative-lavender\">View the lavender field</wa-button>\n</div>\n\n<style>\n  .lightbox-declarative {\n    --min-column-size: 8rem;\n    margin-block-end: var(--wa-space-m);\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }\n</style>",
+      "markup": "<wa-lightbox data-upstream-index=\"0\" id=\"lightbox-declarative\" class=\"wa-grid lightbox-declarative\" label=\"Landscape photos\">\n  <wa-lightbox-item data-upstream-index=\"1\"\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"2\"\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"3\"\n    id=\"lightbox-declarative-lavender\"\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n\n  <wa-button data-upstream-index=\"4\" slot=\"actions\" data-lightbox=\"close\">Done</wa-button>\n</wa-lightbox>\n\n<div class=\"wa-cluster\">\n  <wa-button data-upstream-index=\"5\" data-lightbox=\"open lightbox-declarative\">View all photos</wa-button>\n  <wa-button data-upstream-index=\"6\" data-lightbox=\"open lightbox-declarative lightbox-declarative-lavender\">View the lavender field</wa-button>\n</div>\n\n",
+      "scripts": [],
+      "styles": [
+        ".lightbox-declarative {\n    --min-column-size: 8rem;\n    margin-block-end: var(--wa-space-m);\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 7
+      },
+      "externalResources": [
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60"
+      ],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "lightbox-16",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Opening Programmatically",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox class=\"wa-grid lightbox-programmatic\" label=\"Landscape photos\">\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n<style>\n  .lightbox-programmatic {\n    --min-column-size: 8rem;\n    margin-block-end: var(--wa-space-m);\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }\n</style>\n\n<div class=\"wa-cluster\">\n  <wa-button class=\"lightbox-programmatic-open\">Open the last photo</wa-button>\n  <span class=\"lightbox-programmatic-status\"></span>\n</div>\n\n<script>\n  const lightbox = document.querySelector('.lightbox-programmatic');\n  const openButton = document.querySelector('.lightbox-programmatic-open');\n  const status = document.querySelector('.lightbox-programmatic-status');\n\n  openButton.addEventListener('click', () => {\n    lightbox.index = lightbox.items.length - 1;\n    lightbox.open = true;\n  });\n\n  lightbox.addEventListener('wa-item-change', event => {\n    status.textContent = `Last viewed: photo ${event.detail.index + 1} of ${lightbox.items.length}`;\n  });\n</script>",
+      "markup": "<wa-lightbox data-upstream-index=\"0\" class=\"wa-grid lightbox-programmatic\" label=\"Landscape photos\">\n  <wa-lightbox-item data-upstream-index=\"1\"\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"2\"\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"3\"\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n\n\n<div class=\"wa-cluster\">\n  <wa-button data-upstream-index=\"4\" class=\"lightbox-programmatic-open\">Open the last photo</wa-button>\n  <span class=\"lightbox-programmatic-status\"></span>\n</div>\n\n",
+      "scripts": [
+        "const lightbox = document.querySelector('.lightbox-programmatic');\n  const openButton = document.querySelector('.lightbox-programmatic-open');\n  const status = document.querySelector('.lightbox-programmatic-status');\n\n  openButton.addEventListener('click', () => {\n    lightbox.index = lightbox.items.length - 1;\n    lightbox.open = true;\n  });\n\n  lightbox.addEventListener('wa-item-change', event => {\n    status.textContent = `Last viewed: photo ${event.detail.index + 1} of ${lightbox.items.length}`;\n  });"
+      ],
+      "styles": [
+        ".lightbox-programmatic {\n    --min-column-size: 8rem;\n    margin-block-end: var(--wa-space-m);\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 5
+      },
+      "externalResources": [
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60"
+      ],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "lightbox-17",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Toolbar Actions",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox class=\"wa-grid lightbox-actions\" label=\"Landscape photos\">\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n\n  <wa-button slot=\"actions\" class=\"open-original\">\n    <wa-icon name=\"arrow-up-right-from-square\" label=\"Open original\"></wa-icon>\n  </wa-button>\n</wa-lightbox>\n\n<style>\n  .lightbox-actions {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }\n</style>\n\n<script>\n  const lightbox = document.querySelector('.lightbox-actions');\n  const openOriginal = lightbox.querySelector('.open-original');\n\n  openOriginal.addEventListener('click', () => {\n    window.open(lightbox.currentItem.src, '_blank', 'noopener');\n  });\n</script>",
+      "markup": "<wa-lightbox data-upstream-index=\"0\" class=\"wa-grid lightbox-actions\" label=\"Landscape photos\">\n  <wa-lightbox-item data-upstream-index=\"1\"\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"2\"\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"3\"\n    src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun is setting over a lavender field\"\n    />\n  </wa-lightbox-item>\n\n  <wa-button data-upstream-index=\"4\" slot=\"actions\" class=\"open-original\">\n    <wa-icon data-upstream-index=\"5\" name=\"arrow-up-right-from-square\" label=\"Open original\"></wa-icon>\n  </wa-button>\n</wa-lightbox>\n\n\n\n",
+      "scripts": [
+        "const lightbox = document.querySelector('.lightbox-actions');\n  const openOriginal = lightbox.querySelector('.open-original');\n\n  openOriginal.addEventListener('click', () => {\n    window.open(lightbox.currentItem.src, '_blank', 'noopener');\n  });"
+      ],
+      "styles": [
+        ".lightbox-actions {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 6
+      },
+      "externalResources": [
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=480&h=320&fit=crop&q=60"
+      ],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "lightbox-18",
+      "component": "Lightbox",
+      "tag": "wa-lightbox",
+      "title": "Preventing the Lightbox from Closing",
+      "source": "skills/webawesome/references/components/lightbox.md",
+      "original": "<wa-lightbox class=\"wa-grid lightbox-prevent\" label=\"Landscape photos\">\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n<style>\n  .lightbox-prevent {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }\n</style>\n\n<script>\n  const lightbox = document.querySelector('.lightbox-prevent');\n\n  // Only close from the close button\n  lightbox.addEventListener('wa-hide', event => {\n    if (event.target === lightbox && !event.detail.source.part.contains('close-button')) {\n      event.preventDefault();\n    }\n  });\n</script>",
+      "markup": "<wa-lightbox data-upstream-index=\"0\" class=\"wa-grid lightbox-prevent\" label=\"Landscape photos\">\n  <wa-lightbox-item data-upstream-index=\"1\"\n    src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60\"\n      alt=\"The sun shines on the mountains and trees\"\n    />\n  </wa-lightbox-item>\n  <wa-lightbox-item data-upstream-index=\"2\"\n    src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80\"\n    width=\"1600\"\n    height=\"1067\"\n  >\n    <img\n      src=\"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60\"\n      alt=\"A river winding through an evergreen forest\"\n    />\n  </wa-lightbox-item>\n</wa-lightbox>\n\n\n\n",
+      "scripts": [
+        "const lightbox = document.querySelector('.lightbox-prevent');\n\n  // Only close from the close button\n  lightbox.addEventListener('wa-hide', event => {\n    if (event.target === lightbox && !event.detail.source.part.contains('close-button')) {\n      event.preventDefault();\n    }\n  });"
+      ],
+      "styles": [
+        ".lightbox-prevent {\n    --min-column-size: 8rem;\n\n    img {\n      width: 100%;\n      aspect-ratio: 1;\n      border-radius: var(--wa-border-radius-m);\n      object-fit: cover;\n    }\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 3
+      },
+      "externalResources": [
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=480&h=320&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=1067&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=480&h=320&fit=crop&q=60"
+      ],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
       "id": "markdown-1",
       "component": "Markdown",
       "tag": "wa-markdown",
@@ -8009,6 +9414,361 @@
       "externalResources": [],
       "scriptExecution": "scoped",
       "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "number-ticker-1",
+      "component": "NumberTicker",
+      "tag": "wa-number-ticker",
+      "title": "Number Ticker",
+      "source": "skills/webawesome/references/components/number-ticker.md",
+      "original": "<div id=\"number-ticker-overview\" class=\"wa-stack wa-align-items-start\">\n  <wa-number-ticker value=\"1000000\" class=\"wa-heading-3xl\"></wa-number-ticker>\n\n  <wa-divider class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button appearance=\"filled\">Restart</wa-button>\n</div>\n\n<script>\n  const container = document.getElementById('number-ticker-overview');\n  const ticker = container.querySelector('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => ticker.restart());\n</script>",
+      "markup": "<div id=\"number-ticker-overview\" class=\"wa-stack wa-align-items-start\">\n  <wa-number-ticker data-upstream-index=\"0\" value=\"1000000\" class=\"wa-heading-3xl\"></wa-number-ticker>\n\n  <wa-divider data-upstream-index=\"1\" class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button data-upstream-index=\"2\" appearance=\"filled\">Restart</wa-button>\n</div>\n\n",
+      "scripts": [
+        "const container = document.getElementById('number-ticker-overview');\n  const ticker = container.querySelector('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => ticker.restart());"
+      ],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 3
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "number-ticker-2",
+      "component": "NumberTicker",
+      "tag": "wa-number-ticker",
+      "title": "Start & End Values",
+      "source": "skills/webawesome/references/components/number-ticker.md",
+      "original": "<div id=\"number-ticker-values\" class=\"wa-stack wa-align-items-start\">\n  <p>Up: <wa-number-ticker value=\"100\"></wa-number-ticker></p>\n  <p>Down: <wa-number-ticker start-value=\"100\" value=\"0\"></wa-number-ticker></p>\n\n  <wa-divider class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button appearance=\"filled\">Restart</wa-button>\n</div>\n\n<script>\n  const container = document.getElementById('number-ticker-values');\n  const tickers = container.querySelectorAll('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => tickers.forEach(ticker => ticker.restart()));\n</script>",
+      "markup": "<div id=\"number-ticker-values\" class=\"wa-stack wa-align-items-start\">\n  <p>Up: <wa-number-ticker data-upstream-index=\"0\" value=\"100\"></wa-number-ticker></p>\n  <p>Down: <wa-number-ticker data-upstream-index=\"1\" start-value=\"100\" value=\"0\"></wa-number-ticker></p>\n\n  <wa-divider data-upstream-index=\"2\" class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button data-upstream-index=\"3\" appearance=\"filled\">Restart</wa-button>\n</div>\n\n",
+      "scripts": [
+        "const container = document.getElementById('number-ticker-values');\n  const tickers = container.querySelectorAll('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => tickers.forEach(ticker => ticker.restart()));"
+      ],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 4
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "number-ticker-3",
+      "component": "NumberTicker",
+      "tag": "wa-number-ticker",
+      "title": "Duration & Delay",
+      "source": "skills/webawesome/references/components/number-ticker.md",
+      "original": "<div id=\"number-ticker-duration\" class=\"wa-stack wa-align-items-start\">\n  <p>4 seconds: <wa-number-ticker value=\"500\" duration=\"4000\"></wa-number-ticker></p>\n  <p>\n    1 second, after a 1 second delay: <wa-number-ticker value=\"500\" duration=\"1000\" delay=\"1000\"></wa-number-ticker>\n  </p>\n\n  <wa-divider class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button appearance=\"filled\">Restart</wa-button>\n</div>\n\n<script>\n  const container = document.getElementById('number-ticker-duration');\n  const tickers = container.querySelectorAll('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => tickers.forEach(ticker => ticker.restart()));\n</script>",
+      "markup": "<div id=\"number-ticker-duration\" class=\"wa-stack wa-align-items-start\">\n  <p>4 seconds: <wa-number-ticker data-upstream-index=\"0\" value=\"500\" duration=\"4000\"></wa-number-ticker></p>\n  <p>\n    1 second, after a 1 second delay: <wa-number-ticker data-upstream-index=\"1\" value=\"500\" duration=\"1000\" delay=\"1000\"></wa-number-ticker>\n  </p>\n\n  <wa-divider data-upstream-index=\"2\" class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button data-upstream-index=\"3\" appearance=\"filled\">Restart</wa-button>\n</div>\n\n",
+      "scripts": [
+        "const container = document.getElementById('number-ticker-duration');\n  const tickers = container.querySelectorAll('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => tickers.forEach(ticker => ticker.restart()));"
+      ],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 4
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "number-ticker-4",
+      "component": "NumberTicker",
+      "tag": "wa-number-ticker",
+      "title": "Easing",
+      "source": "skills/webawesome/references/components/number-ticker.md",
+      "original": "<div id=\"number-ticker-easing\" class=\"wa-stack wa-align-items-start\">\n  <div class=\"number-ticker-easing-grid\">\n    <code>default</code>\n    <wa-number-ticker value=\"1000\" duration=\"3000\"></wa-number-ticker>\n    <code>linear</code>\n    <wa-number-ticker value=\"1000\" duration=\"3000\" easing=\"linear\"></wa-number-ticker>\n    <code>ease-in-out</code>\n    <wa-number-ticker value=\"1000\" duration=\"3000\" easing=\"ease-in-out\"></wa-number-ticker>\n    <code>steps(10)</code>\n    <wa-number-ticker value=\"1000\" duration=\"3000\" easing=\"steps(10)\"></wa-number-ticker>\n  </div>\n\n  <wa-divider class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button appearance=\"filled\">Restart</wa-button>\n</div>\n\n<style>\n  .number-ticker-easing-grid {\n    display: grid;\n    grid-template-columns: max-content 1fr;\n    align-items: baseline;\n    justify-items: start;\n    gap: var(--wa-space-xs) var(--wa-space-l);\n  }\n</style>\n\n<script>\n  const container = document.getElementById('number-ticker-easing');\n  const tickers = container.querySelectorAll('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => tickers.forEach(ticker => ticker.restart()));\n</script>",
+      "markup": "<div id=\"number-ticker-easing\" class=\"wa-stack wa-align-items-start\">\n  <div class=\"number-ticker-easing-grid\">\n    <code>default</code>\n    <wa-number-ticker data-upstream-index=\"0\" value=\"1000\" duration=\"3000\"></wa-number-ticker>\n    <code>linear</code>\n    <wa-number-ticker data-upstream-index=\"1\" value=\"1000\" duration=\"3000\" easing=\"linear\"></wa-number-ticker>\n    <code>ease-in-out</code>\n    <wa-number-ticker data-upstream-index=\"2\" value=\"1000\" duration=\"3000\" easing=\"ease-in-out\"></wa-number-ticker>\n    <code>steps(10)</code>\n    <wa-number-ticker data-upstream-index=\"3\" value=\"1000\" duration=\"3000\" easing=\"steps(10)\"></wa-number-ticker>\n  </div>\n\n  <wa-divider data-upstream-index=\"4\" class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button data-upstream-index=\"5\" appearance=\"filled\">Restart</wa-button>\n</div>\n\n\n\n",
+      "scripts": [
+        "const container = document.getElementById('number-ticker-easing');\n  const tickers = container.querySelectorAll('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => tickers.forEach(ticker => ticker.restart()));"
+      ],
+      "styles": [
+        ".number-ticker-easing-grid {\n    display: grid;\n    grid-template-columns: max-content 1fr;\n    align-items: baseline;\n    justify-items: start;\n    gap: var(--wa-space-xs) var(--wa-space-l);\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 6
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "number-ticker-5",
+      "component": "NumberTicker",
+      "tag": "wa-number-ticker",
+      "title": "Decimal Places",
+      "source": "skills/webawesome/references/components/number-ticker.md",
+      "original": "<div id=\"number-ticker-decimals\" class=\"wa-stack wa-align-items-start\">\n  <p>Default: <wa-number-ticker value=\"99.5\"></wa-number-ticker></p>\n  <p>Always two places: <wa-number-ticker value=\"99.5\" maximum-fraction-digits=\"2\"></wa-number-ticker></p>\n\n  <wa-divider class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button appearance=\"filled\">Restart</wa-button>\n</div>\n\n<script>\n  const container = document.getElementById('number-ticker-decimals');\n  const tickers = container.querySelectorAll('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => tickers.forEach(ticker => ticker.restart()));\n</script>",
+      "markup": "<div id=\"number-ticker-decimals\" class=\"wa-stack wa-align-items-start\">\n  <p>Default: <wa-number-ticker data-upstream-index=\"0\" value=\"99.5\"></wa-number-ticker></p>\n  <p>Always two places: <wa-number-ticker data-upstream-index=\"1\" value=\"99.5\" maximum-fraction-digits=\"2\"></wa-number-ticker></p>\n\n  <wa-divider data-upstream-index=\"2\" class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button data-upstream-index=\"3\" appearance=\"filled\">Restart</wa-button>\n</div>\n\n",
+      "scripts": [
+        "const container = document.getElementById('number-ticker-decimals');\n  const tickers = container.querySelectorAll('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => tickers.forEach(ticker => ticker.restart()));"
+      ],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 4
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "number-ticker-6",
+      "component": "NumberTicker",
+      "tag": "wa-number-ticker",
+      "title": "Currency & Percent",
+      "source": "skills/webawesome/references/components/number-ticker.md",
+      "original": "<div id=\"number-ticker-type\" class=\"wa-stack wa-align-items-start\">\n  <p>Raised: <wa-number-ticker type=\"currency\" currency=\"EUR\" value=\"18452.75\"></wa-number-ticker></p>\n  <p>Funded: <wa-number-ticker type=\"percent\" value=\"0.87\"></wa-number-ticker></p>\n\n  <wa-divider class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button appearance=\"filled\">Restart</wa-button>\n</div>\n\n<script>\n  const container = document.getElementById('number-ticker-type');\n  const tickers = container.querySelectorAll('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => tickers.forEach(ticker => ticker.restart()));\n</script>",
+      "markup": "<div id=\"number-ticker-type\" class=\"wa-stack wa-align-items-start\">\n  <p>Raised: <wa-number-ticker data-upstream-index=\"0\" type=\"currency\" currency=\"EUR\" value=\"18452.75\"></wa-number-ticker></p>\n  <p>Funded: <wa-number-ticker data-upstream-index=\"1\" type=\"percent\" value=\"0.87\"></wa-number-ticker></p>\n\n  <wa-divider data-upstream-index=\"2\" class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button data-upstream-index=\"3\" appearance=\"filled\">Restart</wa-button>\n</div>\n\n",
+      "scripts": [
+        "const container = document.getElementById('number-ticker-type');\n  const tickers = container.querySelectorAll('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => tickers.forEach(ticker => ticker.restart()));"
+      ],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 4
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "number-ticker-7",
+      "component": "NumberTicker",
+      "tag": "wa-number-ticker",
+      "title": "Localization",
+      "source": "skills/webawesome/references/components/number-ticker.md",
+      "original": "<div id=\"number-ticker-lang\" class=\"wa-stack wa-align-items-start\">\n  <p>English (US): <wa-number-ticker value=\"1234567.89\" lang=\"en-US\"></wa-number-ticker></p>\n  <p>German: <wa-number-ticker value=\"1234567.89\" lang=\"de\"></wa-number-ticker></p>\n  <p>English (India): <wa-number-ticker value=\"1234567.89\" lang=\"en-IN\"></wa-number-ticker></p>\n  <p>Arabic (Egypt): <wa-number-ticker value=\"1234567.89\" lang=\"ar-EG\"></wa-number-ticker></p>\n\n  <wa-divider class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button appearance=\"filled\">Restart</wa-button>\n</div>\n\n<script>\n  const container = document.getElementById('number-ticker-lang');\n  const tickers = container.querySelectorAll('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => tickers.forEach(ticker => ticker.restart()));\n</script>",
+      "markup": "<div id=\"number-ticker-lang\" class=\"wa-stack wa-align-items-start\">\n  <p>English (US): <wa-number-ticker data-upstream-index=\"0\" value=\"1234567.89\" lang=\"en-US\"></wa-number-ticker></p>\n  <p>German: <wa-number-ticker data-upstream-index=\"1\" value=\"1234567.89\" lang=\"de\"></wa-number-ticker></p>\n  <p>English (India): <wa-number-ticker data-upstream-index=\"2\" value=\"1234567.89\" lang=\"en-IN\"></wa-number-ticker></p>\n  <p>Arabic (Egypt): <wa-number-ticker data-upstream-index=\"3\" value=\"1234567.89\" lang=\"ar-EG\"></wa-number-ticker></p>\n\n  <wa-divider data-upstream-index=\"4\" class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button data-upstream-index=\"5\" appearance=\"filled\">Restart</wa-button>\n</div>\n\n",
+      "scripts": [
+        "const container = document.getElementById('number-ticker-lang');\n  const tickers = container.querySelectorAll('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => tickers.forEach(ticker => ticker.restart()));"
+      ],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 6
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "number-ticker-8",
+      "component": "NumberTicker",
+      "tag": "wa-number-ticker",
+      "title": "Starting When in View",
+      "source": "skills/webawesome/references/components/number-ticker.md",
+      "original": "<div class=\"wa-stack\">\n  <wa-details summary=\"Default\">\n    <wa-number-ticker value=\"4096\" class=\"wa-heading-2xl\"></wa-number-ticker>\n  </wa-details>\n  <wa-details summary=\"Eager\">\n    <wa-number-ticker value=\"4096\" class=\"wa-heading-2xl\" eager></wa-number-ticker>\n  </wa-details>\n</div>",
+      "markup": "<div class=\"wa-stack\">\n  <wa-details data-upstream-index=\"0\" summary=\"Default\">\n    <wa-number-ticker data-upstream-index=\"1\" value=\"4096\" class=\"wa-heading-2xl\"></wa-number-ticker>\n  </wa-details>\n  <wa-details data-upstream-index=\"2\" summary=\"Eager\">\n    <wa-number-ticker data-upstream-index=\"3\" value=\"4096\" class=\"wa-heading-2xl\" eager></wa-number-ticker>\n  </wa-details>\n</div>",
+      "scripts": [],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 0,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 4
+      },
+      "externalResources": [],
+      "scriptExecution": "none",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "number-ticker-9",
+      "component": "NumberTicker",
+      "tag": "wa-number-ticker",
+      "title": "Customizing",
+      "source": "skills/webawesome/references/components/number-ticker.md",
+      "original": "<div id=\"number-ticker-customizing\" class=\"wa-stack wa-align-items-start\">\n  <div class=\"wa-cluster wa-gap-2xl\">\n    <div class=\"wa-stack wa-gap-2xs\">\n      <span class=\"wa-caption-m\">Divs Centered</span>\n      <wa-number-ticker value=\"48210\" class=\"number-ticker-stat brand\"></wa-number-ticker>\n    </div>\n    <div class=\"wa-stack wa-gap-2xs\">\n      <span class=\"wa-caption-m\">Bugs Squashed</span>\n      <wa-number-ticker value=\"1337\" class=\"number-ticker-stat success\"></wa-number-ticker>\n    </div>\n    <div class=\"wa-stack wa-gap-2xs\">\n      <span class=\"wa-caption-m\">Days Since a Friday Deploy</span>\n      <wa-number-ticker start-value=\"128\" value=\"0\" class=\"number-ticker-stat danger\"></wa-number-ticker>\n    </div>\n  </div>\n\n  <wa-divider class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button appearance=\"filled\">Restart</wa-button>\n</div>\n\n<style>\n  .number-ticker-stat {\n    font-size: var(--wa-font-size-3xl);\n    font-weight: var(--wa-font-weight-bold);\n    line-height: var(--wa-line-height-condensed);\n    transition: opacity var(--wa-transition-normal) var(--wa-transition-easing);\n\n    &:state(counting) {\n      opacity: 0.7;\n    }\n\n    &.brand {\n      color: var(--wa-color-brand-on-quiet);\n    }\n\n    &.success {\n      color: var(--wa-color-success-on-quiet);\n    }\n\n    &.danger {\n      color: var(--wa-color-danger-on-quiet);\n    }\n  }\n</style>\n\n<script>\n  const container = document.getElementById('number-ticker-customizing');\n  const tickers = container.querySelectorAll('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => tickers.forEach(ticker => ticker.restart()));\n</script>",
+      "markup": "<div id=\"number-ticker-customizing\" class=\"wa-stack wa-align-items-start\">\n  <div class=\"wa-cluster wa-gap-2xl\">\n    <div class=\"wa-stack wa-gap-2xs\">\n      <span class=\"wa-caption-m\">Divs Centered</span>\n      <wa-number-ticker data-upstream-index=\"0\" value=\"48210\" class=\"number-ticker-stat brand\"></wa-number-ticker>\n    </div>\n    <div class=\"wa-stack wa-gap-2xs\">\n      <span class=\"wa-caption-m\">Bugs Squashed</span>\n      <wa-number-ticker data-upstream-index=\"1\" value=\"1337\" class=\"number-ticker-stat success\"></wa-number-ticker>\n    </div>\n    <div class=\"wa-stack wa-gap-2xs\">\n      <span class=\"wa-caption-m\">Days Since a Friday Deploy</span>\n      <wa-number-ticker data-upstream-index=\"2\" start-value=\"128\" value=\"0\" class=\"number-ticker-stat danger\"></wa-number-ticker>\n    </div>\n  </div>\n\n  <wa-divider data-upstream-index=\"3\" class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button data-upstream-index=\"4\" appearance=\"filled\">Restart</wa-button>\n</div>\n\n\n\n",
+      "scripts": [
+        "const container = document.getElementById('number-ticker-customizing');\n  const tickers = container.querySelectorAll('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => tickers.forEach(ticker => ticker.restart()));"
+      ],
+      "styles": [
+        ".number-ticker-stat {\n    font-size: var(--wa-font-size-3xl);\n    font-weight: var(--wa-font-weight-bold);\n    line-height: var(--wa-line-height-condensed);\n    transition: opacity var(--wa-transition-normal) var(--wa-transition-easing);\n\n    &:state(counting) {\n      opacity: 0.7;\n    }\n\n    &.brand {\n      color: var(--wa-color-brand-on-quiet);\n    }\n\n    &.success {\n      color: var(--wa-color-success-on-quiet);\n    }\n\n    &.danger {\n      color: var(--wa-color-danger-on-quiet);\n    }\n  }"
+      ],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 1,
+        "elements": 5
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "number-ticker-10",
+      "component": "NumberTicker",
+      "tag": "wa-number-ticker",
+      "title": "Customizing",
+      "source": "skills/webawesome/references/components/number-ticker.md",
+      "original": "<div id=\"number-ticker-inline\" class=\"wa-stack wa-align-items-start\">\n  <p>\n    Web Awesome runs on coffee. Cups brewed so far:\n    <wa-number-ticker value=\"1204\" style=\"font-weight: var(--wa-font-weight-bold)\"></wa-number-ticker>\n  </p>\n\n  <wa-divider class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button appearance=\"filled\">Restart</wa-button>\n</div>\n\n<script>\n  const container = document.getElementById('number-ticker-inline');\n  const ticker = container.querySelector('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => ticker.restart());\n</script>",
+      "markup": "<div id=\"number-ticker-inline\" class=\"wa-stack wa-align-items-start\">\n  <p>\n    Web Awesome runs on coffee. Cups brewed so far:\n    <wa-number-ticker data-upstream-index=\"0\" value=\"1204\" style=\"font-weight: var(--wa-font-weight-bold)\"></wa-number-ticker>\n  </p>\n\n  <wa-divider data-upstream-index=\"1\" class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button data-upstream-index=\"2\" appearance=\"filled\">Restart</wa-button>\n</div>\n\n",
+      "scripts": [
+        "const container = document.getElementById('number-ticker-inline');\n  const ticker = container.querySelector('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => ticker.restart());"
+      ],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 3
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "number-ticker-11",
+      "component": "NumberTicker",
+      "tag": "wa-number-ticker",
+      "title": "Formatting the Value",
+      "source": "skills/webawesome/references/components/number-ticker.md",
+      "original": "<div id=\"number-ticker-formatter\" class=\"wa-stack wa-align-items-start\">\n  <p><wa-number-ticker value=\"2500000\" class=\"wa-heading-2xl\"></wa-number-ticker> downloads</p>\n\n  <wa-divider class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button appearance=\"filled\">Restart</wa-button>\n</div>\n\n<script>\n  const container = document.getElementById('number-ticker-formatter');\n  const ticker = container.querySelector('wa-number-ticker');\n  const formatter = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });\n\n  ticker.valueFormatter = value => formatter.format(value);\n  container.querySelector('wa-button').addEventListener('click', () => ticker.restart());\n</script>",
+      "markup": "<div id=\"number-ticker-formatter\" class=\"wa-stack wa-align-items-start\">\n  <p><wa-number-ticker data-upstream-index=\"0\" value=\"2500000\" class=\"wa-heading-2xl\"></wa-number-ticker> downloads</p>\n\n  <wa-divider data-upstream-index=\"1\" class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button data-upstream-index=\"2\" appearance=\"filled\">Restart</wa-button>\n</div>\n\n",
+      "scripts": [
+        "const container = document.getElementById('number-ticker-formatter');\n  const ticker = container.querySelector('wa-number-ticker');\n  const formatter = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });\n\n  ticker.valueFormatter = value => formatter.format(value);\n  container.querySelector('wa-button').addEventListener('click', () => ticker.restart());"
+      ],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 3
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "number-ticker-12",
+      "component": "NumberTicker",
+      "tag": "wa-number-ticker",
+      "title": "Updating the Value",
+      "source": "skills/webawesome/references/components/number-ticker.md",
+      "original": "<div id=\"number-ticker-update\" class=\"wa-stack wa-align-items-start\">\n  <p>Score: <wa-number-ticker value=\"100\" duration=\"1000\" class=\"wa-heading-2xl\"></wa-number-ticker></p>\n\n  <wa-divider class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button appearance=\"filled\">Add 50 Points</wa-button>\n</div>\n\n<script>\n  const container = document.getElementById('number-ticker-update');\n  const ticker = container.querySelector('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => (ticker.value += 50));\n</script>",
+      "markup": "<div id=\"number-ticker-update\" class=\"wa-stack wa-align-items-start\">\n  <p>Score: <wa-number-ticker data-upstream-index=\"0\" value=\"100\" duration=\"1000\" class=\"wa-heading-2xl\"></wa-number-ticker></p>\n\n  <wa-divider data-upstream-index=\"1\" class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button data-upstream-index=\"2\" appearance=\"filled\">Add 50 Points</wa-button>\n</div>\n\n",
+      "scripts": [
+        "const container = document.getElementById('number-ticker-update');\n  const ticker = container.querySelector('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => (ticker.value += 50));"
+      ],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 3
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "number-ticker-13",
+      "component": "NumberTicker",
+      "tag": "wa-number-ticker",
+      "title": "Reacting to Completion",
+      "source": "skills/webawesome/references/components/number-ticker.md",
+      "original": "<div id=\"number-ticker-finish\" class=\"wa-stack wa-align-items-start\">\n  <div class=\"wa-cluster wa-align-items-center\">\n    <wa-number-ticker\n      type=\"currency\"\n      value=\"50000\"\n      maximum-fraction-digits=\"0\"\n      duration=\"3000\"\n      class=\"wa-heading-2xl\"\n    ></wa-number-ticker>\n    <wa-badge variant=\"success\" hidden>Goal Reached</wa-badge>\n  </div>\n\n  <wa-divider class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button appearance=\"filled\">Restart</wa-button>\n</div>\n\n<script>\n  const container = document.getElementById('number-ticker-finish');\n  const ticker = container.querySelector('wa-number-ticker');\n  const badge = container.querySelector('wa-badge');\n\n  ticker.addEventListener('wa-finish', () => (badge.hidden = false));\n  container.querySelector('wa-button').addEventListener('click', () => {\n    badge.hidden = true;\n    ticker.restart();\n  });\n</script>",
+      "markup": "<div id=\"number-ticker-finish\" class=\"wa-stack wa-align-items-start\">\n  <div class=\"wa-cluster wa-align-items-center\">\n    <wa-number-ticker data-upstream-index=\"0\"\n      type=\"currency\"\n      value=\"50000\"\n      maximum-fraction-digits=\"0\"\n      duration=\"3000\"\n      class=\"wa-heading-2xl\"\n    ></wa-number-ticker>\n    <wa-badge data-upstream-index=\"1\" variant=\"success\" hidden>Goal Reached</wa-badge>\n  </div>\n\n  <wa-divider data-upstream-index=\"2\" class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button data-upstream-index=\"3\" appearance=\"filled\">Restart</wa-button>\n</div>\n\n",
+      "scripts": [
+        "const container = document.getElementById('number-ticker-finish');\n  const ticker = container.querySelector('wa-number-ticker');\n  const badge = container.querySelector('wa-badge');\n\n  ticker.addEventListener('wa-finish', () => (badge.hidden = false));\n  container.querySelector('wa-button').addEventListener('click', () => {\n    badge.hidden = true;\n    ticker.restart();\n  });"
+      ],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 4
+      },
+      "externalResources": [],
+      "scriptExecution": "scoped",
+      "limitations": [],
+      "inputAdaptation": null
+    },
+    {
+      "id": "number-ticker-14",
+      "component": "NumberTicker",
+      "tag": "wa-number-ticker",
+      "title": "Stat Cards",
+      "source": "skills/webawesome/references/components/number-ticker.md",
+      "original": "<div id=\"number-ticker-stat-card\" class=\"wa-stack wa-align-items-start\">\n  <wa-card style=\"width: 100%; max-width: 22rem\">\n    <div class=\"wa-stack wa-gap-s\">\n      <div class=\"wa-split\">\n        <span class=\"wa-caption-m\">Monthly Revenue</span>\n        <wa-badge variant=\"success\" appearance=\"filled\" pill>+12.4%</wa-badge>\n      </div>\n      <wa-number-ticker\n        type=\"currency\"\n        value=\"84250\"\n        maximum-fraction-digits=\"0\"\n        class=\"wa-heading-2xl\"\n      ></wa-number-ticker>\n      <wa-sparkline\n        trend=\"positive\"\n        appearance=\"gradient\"\n        curve=\"natural\"\n        data=\"52 55 54 60 58 64 63 70 68 72 75 84\"\n        label=\"Monthly revenue rising over the last 12 months\"\n        style=\"width: 100%; height: 3rem\"\n      ></wa-sparkline>\n      <span class=\"wa-caption-s\">Up from $74,950 last month</span>\n    </div>\n  </wa-card>\n\n  <wa-divider class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button appearance=\"filled\">Restart</wa-button>\n</div>\n\n<script>\n  const container = document.getElementById('number-ticker-stat-card');\n  const ticker = container.querySelector('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => ticker.restart());\n</script>",
+      "markup": "<div id=\"number-ticker-stat-card\" class=\"wa-stack wa-align-items-start\">\n  <wa-card data-upstream-index=\"0\" style=\"width: 100%; max-width: 22rem\">\n    <div class=\"wa-stack wa-gap-s\">\n      <div class=\"wa-split\">\n        <span class=\"wa-caption-m\">Monthly Revenue</span>\n        <wa-badge data-upstream-index=\"1\" variant=\"success\" appearance=\"filled\" pill>+12.4%</wa-badge>\n      </div>\n      <wa-number-ticker data-upstream-index=\"2\"\n        type=\"currency\"\n        value=\"84250\"\n        maximum-fraction-digits=\"0\"\n        class=\"wa-heading-2xl\"\n      ></wa-number-ticker>\n      <wa-sparkline\n        trend=\"positive\"\n        appearance=\"gradient\"\n        curve=\"natural\"\n        data=\"52 55 54 60 58 64 63 70 68 72 75 84\"\n        label=\"Monthly revenue rising over the last 12 months\"\n        style=\"width: 100%; height: 3rem\"\n      ></wa-sparkline>\n      <span class=\"wa-caption-s\">Up from $74,950 last month</span>\n    </div>\n  </wa-card>\n\n  <wa-divider data-upstream-index=\"3\" class=\"wa-align-self-stretch\"></wa-divider>\n\n  <wa-button data-upstream-index=\"4\" appearance=\"filled\">Restart</wa-button>\n</div>\n\n",
+      "scripts": [
+        "const container = document.getElementById('number-ticker-stat-card');\n  const ticker = container.querySelector('wa-number-ticker');\n\n  container.querySelector('wa-button').addEventListener('click', () => ticker.restart());"
+      ],
+      "styles": [],
+      "scriptImports": [],
+      "fixtureSetup": null,
+      "counts": {
+        "scripts": 1,
+        "dataScripts": 0,
+        "styles": 0,
+        "elements": 5
+      },
+      "externalResources": [],
+      "scriptExecution": "review-required",
+      "limitations": [
+        "unshipped-element",
+        "Upstream example references unshipped wa-sparkline; preserved as native markup."
+      ],
       "inputAdaptation": null
     },
     {

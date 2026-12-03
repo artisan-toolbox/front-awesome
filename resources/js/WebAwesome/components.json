@@ -1029,6 +1029,66 @@
     "generated": true
   },
   {
+    "name": "CodeHighlighter",
+    "tag": "wa-code-highlighter",
+    "attributes": [
+      {
+        "attribute": "code",
+        "property": "code",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "language",
+        "property": "language",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "label",
+        "property": "label",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "without-copy",
+        "property": "withoutCopy",
+        "boolean": true,
+        "enumerated": false
+      },
+      {
+        "attribute": "without-dedent",
+        "property": "withoutDedent",
+        "boolean": true,
+        "enumerated": false
+      },
+      {
+        "attribute": "wrap",
+        "property": "wrap",
+        "boolean": true,
+        "enumerated": false
+      },
+      {
+        "attribute": "dir",
+        "property": "dir",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "lang",
+        "property": "lang",
+        "boolean": false,
+        "enumerated": false
+      }
+    ],
+    "properties": [],
+    "events": ["wa-load", "wa-error"],
+    "formAssociated": false,
+    "slots": [""],
+    "models": [],
+    "generated": true
+  },
+  {
     "name": "ColorPicker",
     "tag": "wa-color-picker",
     "attributes": [
@@ -1295,6 +1355,90 @@
     "events": ["wa-copy", "wa-error"],
     "formAssociated": false,
     "slots": ["", "copy-icon", "success-icon", "error-icon"],
+    "models": [],
+    "generated": true
+  },
+  {
+    "name": "Counter",
+    "tag": "wa-counter",
+    "attributes": [
+      {
+        "attribute": "date",
+        "property": "date",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "duration",
+        "property": "duration",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "direction",
+        "property": "direction",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "label",
+        "property": "label",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "largest-unit",
+        "property": "largestUnit",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "smallest-unit",
+        "property": "smallestUnit",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "format",
+        "property": "format",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "without-labels",
+        "property": "withoutLabels",
+        "boolean": true,
+        "enumerated": false
+      },
+      {
+        "attribute": "delimiter",
+        "property": "delimiter",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "paused",
+        "property": "paused",
+        "boolean": true,
+        "enumerated": false
+      },
+      {
+        "attribute": "dir",
+        "property": "dir",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "lang",
+        "property": "lang",
+        "boolean": false,
+        "enumerated": false
+      }
+    ],
+    "properties": ["valueFormatter"],
+    "events": ["wa-finish"],
+    "formAssociated": false,
+    "slots": ["years", "months", "days", "hours", "minutes", "seconds", "finished"],
     "models": [],
     "generated": true
   },
@@ -2501,6 +2645,185 @@
     "generated": true
   },
   {
+    "name": "Lightbox",
+    "tag": "wa-lightbox",
+    "attributes": [
+      {
+        "attribute": "open",
+        "property": "open",
+        "boolean": true,
+        "enumerated": false
+      },
+      {
+        "attribute": "index",
+        "property": "index",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "label",
+        "property": "label",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "loop",
+        "property": "loop",
+        "boolean": true,
+        "enumerated": false
+      },
+      {
+        "attribute": "with-thumbnails",
+        "property": "withThumbnails",
+        "boolean": true,
+        "enumerated": false
+      },
+      {
+        "attribute": "without-navigation",
+        "property": "withoutNavigation",
+        "boolean": true,
+        "enumerated": false
+      },
+      {
+        "attribute": "without-counter",
+        "property": "withoutCounter",
+        "boolean": true,
+        "enumerated": false
+      },
+      {
+        "attribute": "without-zoom",
+        "property": "withoutZoom",
+        "boolean": true,
+        "enumerated": false
+      },
+      {
+        "attribute": "dir",
+        "property": "dir",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "lang",
+        "property": "lang",
+        "boolean": false,
+        "enumerated": false
+      }
+    ],
+    "properties": [],
+    "events": ["wa-show", "wa-after-show", "wa-hide", "wa-after-hide", "wa-item-change"],
+    "formAssociated": false,
+    "slots": [
+      "",
+      "actions",
+      "close-icon",
+      "previous-icon",
+      "next-icon",
+      "zoom-in-icon",
+      "zoom-out-icon"
+    ],
+    "models": [
+      {
+        "name": "open",
+        "property": "open",
+        "write": "boolean",
+        "read": "boolean",
+        "events": ["wa-after-show", "wa-after-hide"],
+        "form": false
+      },
+      {
+        "name": "index",
+        "property": "index",
+        "write": "number",
+        "read": "number",
+        "events": ["wa-item-change"],
+        "form": false,
+        "reader": {
+          "kind": "detail",
+          "key": "index"
+        }
+      }
+    ],
+    "generated": true
+  },
+  {
+    "name": "LightboxItem",
+    "tag": "wa-lightbox-item",
+    "attributes": [
+      {
+        "attribute": "type",
+        "property": "type",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "src",
+        "property": "src",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "srcset",
+        "property": "srcset",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "sizes",
+        "property": "sizes",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "alt",
+        "property": "alt",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "caption",
+        "property": "caption",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "thumbnail",
+        "property": "thumbnail",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "width",
+        "property": "width",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "height",
+        "property": "height",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "dir",
+        "property": "dir",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "lang",
+        "property": "lang",
+        "boolean": false,
+        "enumerated": false
+      }
+    ],
+    "properties": [],
+    "events": [],
+    "formAssociated": false,
+    "slots": ["", "play-icon"],
+    "models": [],
+    "generated": true
+  },
+  {
     "name": "Markdown",
     "tag": "wa-markdown",
     "attributes": [
@@ -2760,6 +3083,120 @@
         "autofill": "text"
       }
     ],
+    "generated": true
+  },
+  {
+    "name": "NumberTicker",
+    "tag": "wa-number-ticker",
+    "attributes": [
+      {
+        "attribute": "value",
+        "property": "value",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "start-value",
+        "property": "startValue",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "duration",
+        "property": "duration",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "delay",
+        "property": "delay",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "easing",
+        "property": "easing",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "eager",
+        "property": "eager",
+        "boolean": true,
+        "enumerated": false
+      },
+      {
+        "attribute": "type",
+        "property": "type",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "without-grouping",
+        "property": "withoutGrouping",
+        "boolean": true,
+        "enumerated": false
+      },
+      {
+        "attribute": "currency",
+        "property": "currency",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "currency-display",
+        "property": "currencyDisplay",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "minimum-integer-digits",
+        "property": "minimumIntegerDigits",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "minimum-fraction-digits",
+        "property": "minimumFractionDigits",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "maximum-fraction-digits",
+        "property": "maximumFractionDigits",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "minimum-significant-digits",
+        "property": "minimumSignificantDigits",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "maximum-significant-digits",
+        "property": "maximumSignificantDigits",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "dir",
+        "property": "dir",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "lang",
+        "property": "lang",
+        "boolean": false,
+        "enumerated": false
+      }
+    ],
+    "properties": ["valueFormatter"],
+    "events": ["wa-finish"],
+    "formAssociated": false,
+    "slots": [],
+    "models": [],
     "generated": true
   },
   {

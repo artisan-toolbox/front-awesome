@@ -6,7 +6,7 @@ import inventory from './upstream-scenarios.json';
 const root = resolve(import.meta.dirname, '../..');
 
 test('records every upstream Core HTML example and preserves script and stylesheet sources', () => {
-    expect(inventory.components).toHaveLength(73);
+    expect(inventory.components).toHaveLength(78);
     const ids = new Set();
     let total = 0;
     for (const component of inventory.components) {
@@ -42,6 +42,7 @@ test('keeps missing-edition and browser-device script prerequisites explicit', (
             .filter((scenario) => scenario.scriptExecution === 'review-required')
             .map((scenario) => ({ id: scenario.id, reason: scenario.limitations[0] })),
     ).toEqual([
+        { id: 'number-ticker-14', reason: 'unshipped-element' },
         { id: 'otp-input-17', reason: 'requires-browser-sms-credentials' },
         { id: 'popup-1', reason: 'unshipped-element' },
         { id: 'popup-4', reason: 'unshipped-element' },

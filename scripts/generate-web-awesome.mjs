@@ -4,11 +4,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { format } from 'vite-plus/fmt';
 import ts from 'typescript';
 import { compileScript, parse } from 'vue/compiler-sfc';
-import {
-    requireRichTextEditor,
-    supportsCoreWrapper,
-    usesProLicense,
-} from './web-awesome-edition.mjs';
+import { requireRichTextEditor, usesProLicense } from './web-awesome-edition.mjs';
 import { webAwesomeModels } from './web-awesome-models.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -61,8 +57,10 @@ const propertyInputs = {
     Animation: ['keyframes', 'currentTime'],
     Checkbox: ['checked'],
     ColorPicker: ['value'],
+    Counter: ['valueFormatter'],
     KnownDate: ['value'],
     NumberInput: ['value'],
+    NumberTicker: ['valueFormatter'],
     Option: ['selected'],
     OtpInput: ['value'],
     RadioGroup: ['value'],
@@ -85,10 +83,7 @@ const editorEventTypes = {
 const declarations = manifest.modules.flatMap((module) => module.declarations ?? []);
 if (pro) requireRichTextEditor(declarations);
 const definitions = declarations
-    .filter(
-        ({ tagName }) =>
-            tagName && (pro ? usesProLicense(editionDist, tagName) : supportsCoreWrapper(tagName)),
-    )
+    .filter(({ tagName }) => tagName && (!pro || usesProLicense(editionDist, tagName)))
     .map((declaration) => {
         const name = declaration.name.replace(/^Wa/, '');
         const attributes = (declaration.attributes ?? [])

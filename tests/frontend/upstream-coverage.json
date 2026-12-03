@@ -3,7 +3,7 @@
     {
       "edition": "core",
       "version": "3.15.0",
-      "examples": 653
+      "examples": 719
     },
     {
       "edition": "pro",
@@ -19,9 +19,22 @@
     "Shadow part structure"
   ],
   "scriptSetup": {
-    "executedExamples": 264,
-    "examplesWithoutExecutableScripts": 677,
+    "executedExamples": 286,
+    "examplesWithoutExecutableScripts": 720,
     "additionalPrerequisites": [
+      {
+        "id": "number-ticker-14",
+        "component": "NumberTicker",
+        "limitations": [
+          "unshipped-element",
+          "Upstream example references unshipped wa-sparkline; preserved as native markup."
+        ],
+        "isolatedVerification": {
+          "testFile": "tests/frontend/web-awesome-315.browser.test.ts",
+          "branches": ["Number formatting and final value"],
+          "environmentLimit": "The reference stat card also contains the licensed Pro Sparkline."
+        }
+      },
       {
         "id": "otp-input-17",
         "component": "OtpInput",
@@ -259,7 +272,7 @@
       "tag": "wa-badge",
       "edition": "core",
       "ownReferenceExamples": 10,
-      "renderedInExamples": 18,
+      "renderedInExamples": 21,
       "actionTestReferences": [
         {
           "file": "tests/frontend/user-permission-editor.browser.test.ts",
@@ -298,7 +311,7 @@
       "tag": "wa-button",
       "edition": "core",
       "ownReferenceExamples": 14,
-      "renderedInExamples": 160,
+      "renderedInExamples": 180,
       "actionTestReferences": [
         {
           "file": "tests/frontend/appearance.browser.test.ts",
@@ -352,7 +365,7 @@
       "tag": "wa-callout",
       "edition": "core",
       "ownReferenceExamples": 6,
-      "renderedInExamples": 9,
+      "renderedInExamples": 10,
       "actionTestReferences": []
     },
     {
@@ -360,7 +373,7 @@
       "tag": "wa-card",
       "edition": "core",
       "ownReferenceExamples": 9,
-      "renderedInExamples": 11,
+      "renderedInExamples": 13,
       "actionTestReferences": [
         {
           "file": "tests/frontend/form-validation.browser.test.ts",
@@ -489,6 +502,23 @@
       ]
     },
     {
+      "name": "CodeHighlighter",
+      "tag": "wa-code-highlighter",
+      "edition": "core",
+      "ownReferenceExamples": 15,
+      "renderedInExamples": 15,
+      "actionTestReferences": [
+        {
+          "file": "tests/frontend/web-awesome-315.browser.test.ts",
+          "title": "highlights and copies the exact code, with plain text on grammar failure"
+        },
+        {
+          "file": "tests/frontend/web-awesome-315.browser.test.ts",
+          "title": "matches native component pixels at narrow and wide widths in both color schemes"
+        }
+      ]
+    },
+    {
       "name": "ColorPicker",
       "tag": "wa-color-picker",
       "edition": "core",
@@ -510,7 +540,7 @@
       "tag": "wa-comparison",
       "edition": "core",
       "ownReferenceExamples": 2,
-      "renderedInExamples": 2,
+      "renderedInExamples": 3,
       "actionTestReferences": [
         {
           "file": "tests/frontend/models.browser.test.ts",
@@ -536,6 +566,27 @@
         {
           "file": "tests/frontend/upstream-interactions.browser.test.ts",
           "title": "copies text successfully through a trusted browser activation"
+        },
+        {
+          "file": "tests/frontend/web-awesome-315.browser.test.ts",
+          "title": "highlights and copies the exact code, with plain text on grammar failure"
+        }
+      ]
+    },
+    {
+      "name": "Counter",
+      "tag": "wa-counter",
+      "edition": "core",
+      "ownReferenceExamples": 19,
+      "renderedInExamples": 19,
+      "actionTestReferences": [
+        {
+          "file": "tests/frontend/web-awesome-315.browser.test.ts",
+          "title": "pauses the counter and finishes only an active countdown while preserving Date and formatter identity"
+        },
+        {
+          "file": "tests/frontend/web-awesome-315.browser.test.ts",
+          "title": "matches native component pixels at narrow and wide widths in both color schemes"
         }
       ]
     },
@@ -544,7 +595,7 @@
       "tag": "wa-details",
       "edition": "core",
       "ownReferenceExamples": 9,
-      "renderedInExamples": 9,
+      "renderedInExamples": 10,
       "actionTestReferences": [
         {
           "file": "tests/frontend/models.browser.test.ts",
@@ -582,7 +633,7 @@
       "tag": "wa-divider",
       "edition": "core",
       "ownReferenceExamples": 12,
-      "renderedInExamples": 78,
+      "renderedInExamples": 96,
       "actionTestReferences": [
         {
           "file": "tests/frontend/option-selection.browser.test.ts",
@@ -703,7 +754,7 @@
       "tag": "wa-icon",
       "edition": "core",
       "ownReferenceExamples": 43,
-      "renderedInExamples": 132,
+      "renderedInExamples": 135,
       "actionTestReferences": [
         {
           "file": "tests/frontend/appearance.browser.test.ts",
@@ -732,6 +783,10 @@
         {
           "file": "tests/frontend/icon.browser.test.ts",
           "title": "retains native custom library options and name precedence over src"
+        },
+        {
+          "file": "tests/frontend/web-awesome-315.browser.test.ts",
+          "title": "matches native component pixels at narrow and wide widths in both color schemes"
         }
       ]
     },
@@ -860,6 +915,36 @@
       ]
     },
     {
+      "name": "Lightbox",
+      "tag": "wa-lightbox",
+      "edition": "core",
+      "ownReferenceExamples": 18,
+      "renderedInExamples": 16,
+      "actionTestReferences": [
+        {
+          "file": "tests/frontend/web-awesome-315.browser.test.ts",
+          "title": "opens the lightbox from an item, syncs navigation, preserves cancellation and restores focus"
+        },
+        {
+          "file": "tests/frontend/web-awesome-315.browser.test.ts",
+          "title": "matches native component pixels at narrow and wide widths in both color schemes"
+        }
+      ]
+    },
+    {
+      "name": "LightboxItem",
+      "tag": "wa-lightbox-item",
+      "edition": "core",
+      "ownReferenceExamples": 0,
+      "renderedInExamples": 18,
+      "actionTestReferences": [
+        {
+          "file": "tests/frontend/web-awesome-315.browser.test.ts",
+          "title": "opens the lightbox from an item, syncs navigation, preserves cancellation and restores focus"
+        }
+      ]
+    },
+    {
       "name": "Markdown",
       "tag": "wa-markdown",
       "edition": "core",
@@ -898,11 +983,28 @@
       ]
     },
     {
+      "name": "NumberTicker",
+      "tag": "wa-number-ticker",
+      "edition": "core",
+      "ownReferenceExamples": 14,
+      "renderedInExamples": 14,
+      "actionTestReferences": [
+        {
+          "file": "tests/frontend/web-awesome-315.browser.test.ts",
+          "title": "starts the ticker in view, formats its final number and accepts reactive updates and restart"
+        },
+        {
+          "file": "tests/frontend/web-awesome-315.browser.test.ts",
+          "title": "matches native component pixels at narrow and wide widths in both color schemes"
+        }
+      ]
+    },
+    {
       "name": "Option",
       "tag": "wa-option",
       "edition": "core",
       "ownReferenceExamples": 1,
-      "renderedInExamples": 59,
+      "renderedInExamples": 60,
       "actionTestReferences": [
         {
           "file": "tests/frontend/option-selection.browser.test.ts",
@@ -1194,7 +1296,7 @@
       "tag": "wa-select",
       "edition": "core",
       "ownReferenceExamples": 18,
-      "renderedInExamples": 32,
+      "renderedInExamples": 33,
       "actionTestReferences": [
         {
           "file": "tests/frontend/adapter.browser.test.ts",
@@ -1335,7 +1437,7 @@
       "tag": "wa-switch",
       "edition": "core",
       "ownReferenceExamples": 7,
-      "renderedInExamples": 19,
+      "renderedInExamples": 20,
       "actionTestReferences": [
         {
           "file": "tests/frontend/reset.browser.test.ts",
@@ -1461,7 +1563,7 @@
       "tag": "wa-textarea",
       "edition": "core",
       "ownReferenceExamples": 13,
-      "renderedInExamples": 16,
+      "renderedInExamples": 17,
       "actionTestReferences": [
         {
           "file": "tests/frontend/adapter.browser.test.ts",
@@ -1916,7 +2018,7 @@
       "tag": "wa-sparkline",
       "edition": "pro",
       "ownReferenceExamples": 8,
-      "renderedInExamples": 8,
+      "renderedInExamples": 9,
       "actionTestReferences": [
         {
           "file": "tests/pro/interactions.browser.test.ts",
@@ -1929,7 +2031,7 @@
       "tag": "wa-video",
       "edition": "pro",
       "ownReferenceExamples": 7,
-      "renderedInExamples": 11,
+      "renderedInExamples": 12,
       "actionTestReferences": [
         {
           "file": "tests/pro/interactions.browser.test.ts",

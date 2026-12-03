@@ -2,11 +2,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseFragment } from 'parse5';
 import { format } from 'vite-plus/fmt';
-import {
-    requireRichTextEditor,
-    supportsCoreWrapper,
-    usesProLicense,
-} from './web-awesome-edition.mjs';
+import { requireRichTextEditor, usesProLicense } from './web-awesome-edition.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const pro = process.argv.includes('--pro');
@@ -17,7 +13,7 @@ const coreManifest = JSON.parse(readFileSync(resolve(core, 'custom-elements.json
 const coreTags = new Set(
     coreManifest.modules
         .flatMap((module) => module.declarations ?? [])
-        .filter(({ tagName }) => tagName && supportsCoreWrapper(tagName))
+        .filter(({ tagName }) => tagName)
         .map((declaration) => declaration.tagName),
 );
 const manifest = JSON.parse(readFileSync(resolve(upstream, 'custom-elements.json'), 'utf8'));
@@ -26,9 +22,7 @@ const declarations = manifest.modules
     .filter((declaration) => declaration.tagName);
 if (pro) requireRichTextEditor(declarations);
 const components = declarations
-    .filter(({ tagName }) =>
-        pro ? usesProLicense(upstream, tagName) : supportsCoreWrapper(tagName),
-    )
+    .filter(({ tagName }) => !pro || usesProLicense(upstream, tagName))
     .map((declaration) => ({ name: declaration.name.replace(/^Wa/, ''), tag: declaration.tagName }))
     .sort((left, right) => left.name.localeCompare(right.name));
 const supportedTags = new Set([...coreTags, ...components.map((component) => component.tag)]);
@@ -237,32 +231,41 @@ if (process.argv.includes('--coverage')) {
                                   environmentLimit:
                                       'Physical SMS transport is outside the synthetic credential service fixture.',
                               }
-                            : richTextEditorSetup.has(id)
+                            : id === 'number-ticker-14'
                               ? {
-                                    testFile: 'tests/pro/rich-text-editor.browser.test.ts',
-                                    ...richTextEditorSetup.get(id),
+                                    testFile: 'tests/frontend/web-awesome-315.browser.test.ts',
+                                    branches: ['Number formatting and final value'],
+                                    environmentLimit:
+                                        'The reference stat card also contains the licensed Pro Sparkline.',
                                 }
-                              : id === 'data-grid-31'
+                              : richTextEditorSetup.has(id)
                                 ? {
-                                      testFile: 'tests/pro/upstream-prerequisites.browser.test.ts',
-                                      branches: [
-                                          'Exact request URL and AbortSignal',
-                                          'Orders response and loading state',
-                                          'Empty search results',
-                                      ],
-                                      environmentLimit:
-                                          'The deterministic orders response verifies the request boundary. Production API availability is outside this fixture.',
+                                      testFile: 'tests/pro/rich-text-editor.browser.test.ts',
+                                      ...richTextEditorSetup.get(id),
                                   }
-                                : {
-                                      testFile: 'tests/pro/upstream-prerequisites.browser.test.ts',
-                                      branches: [
-                                          'Real Pro Combobox keyboard selection',
-                                          'Original placement, distance, and arrow callbacks',
-                                          'Native and Vue popup dimensions',
-                                      ],
-                                      environmentLimit:
-                                          'The original Core reference needs a licensed Pro Combobox component.',
-                                  },
+                                : id === 'data-grid-31'
+                                  ? {
+                                        testFile:
+                                            'tests/pro/upstream-prerequisites.browser.test.ts',
+                                        branches: [
+                                            'Exact request URL and AbortSignal',
+                                            'Orders response and loading state',
+                                            'Empty search results',
+                                        ],
+                                        environmentLimit:
+                                            'The deterministic orders response verifies the request boundary. Production API availability is outside this fixture.',
+                                    }
+                                  : {
+                                        testFile:
+                                            'tests/pro/upstream-prerequisites.browser.test.ts',
+                                        branches: [
+                                            'Real Pro Combobox keyboard selection',
+                                            'Original placement, distance, and arrow callbacks',
+                                            'Native and Vue popup dimensions',
+                                        ],
+                                        environmentLimit:
+                                            'The original Core reference needs a licensed Pro Combobox component.',
+                                    },
                 })),
         },
         interactionScope:
@@ -287,6 +290,7 @@ for (const { name, tag } of components) {
     const modelValues = [];
     const markdownContents = [];
     const templateContents = [];
+    const codeSlotTexts = [];
     const optionSets = new Map();
     const nativeSelections = new Set();
     for (const { original, index } of sourceExamples(source, tag)) {
@@ -310,15 +314,30 @@ for (const { name, tag } of components) {
         let elementCount = 0;
         function visit(node) {
             const location = node.sourceCodeLocation;
-            if (tag === 'wa-rich-text-editor' && location && node.tagName === 'img') {
+            if (location && node.tagName === 'img') {
                 const src = node.attrs.find((attribute) => attribute.name === 'src');
-                if (src?.value.startsWith('/assets/')) {
+                if (src?.value && !/^(?:[a-z]+:|\/\/)/i.test(src.value)) {
                     const { startOffset, endOffset } = location.attrs.src;
                     const expression = JSON.stringify(src.value).replace(/"/g, '&quot;');
                     edits.push({
                         start: startOffset,
                         end: endOffset,
                         text: `:src="${expression}"`,
+                    });
+                }
+            }
+            if (
+                node.tagName === 'wa-code-highlighter' &&
+                location?.endTag &&
+                node.childNodes.every((child) => child.nodeName === '#text')
+            ) {
+                const text = textContent(node);
+                if (text) {
+                    const slotIndex = codeSlotTexts.push(text) - 1;
+                    edits.push({
+                        start: location.startTag.endOffset,
+                        end: location.endTag.startOffset,
+                        text: `{{ codeSlotTexts[${slotIndex}] }}`,
                     });
                 }
             }
@@ -347,7 +366,7 @@ for (const { name, tag } of components) {
                 edits.push({
                     start: location.startOffset,
                     end: location.endOffset,
-                    text: `<component :is="'template'"${attributes} :innerHTML="templateContents[${index}]"></component>`,
+                    text: `<component :is="'template'"${attributes} :innerHTML="templateAt(${index})"></component>`,
                 });
                 return;
             }
@@ -374,7 +393,7 @@ for (const { name, tag } of components) {
                     edits.push({
                         start: location.startOffset,
                         end: location.endOffset,
-                        text: `<component :is="'script'" type="${scriptType}" :text-content="markdownContents[${index}]"></component>`,
+                        text: `<component :is="'script'" type="${scriptType}" :textContent.prop="markdownContents[${index}]"></component>`,
                     });
                 } else {
                     (node.tagName === 'script' ? scripts : styles).push(content.trim());
@@ -671,7 +690,7 @@ for (const { name, tag } of components) {
             .join('\n');
         await output(
             `${fixtureRoot}/upstream/${name}.vue`,
-            `<template>\n<div>\n${template}\n</div>\n</template>\n\n<script setup lang="ts">\n${modelValues.length ? "import { ref } from 'vue';\n" : ''}${imports}\ndefineProps<{ scenario: string }>();\n${modelValues.length ? modelValues.map((value, index) => `const input${index} = ref(${JSON.stringify(value)});\n`).join('') : ''}${markdownContents.length ? `const markdownContents = ${JSON.stringify(markdownContents)};\n` : ''}${templateContents.length ? `const templateContents = ${JSON.stringify(templateContents)};\n` : ''}${optionSets.size ? `const optionSets = [${[...optionSets.keys()].join(',')}];\nfunction optionsAt(index: number) { return optionSets[index]; }\n` : ''}</script>\n`,
+            `<template>\n<div>\n${template}\n</div>\n</template>\n\n<script setup lang="ts">\n${modelValues.length ? "import { ref } from 'vue';\n" : ''}${imports}\ndefineProps<{ scenario: string }>();\n${modelValues.length ? modelValues.map((value, index) => `const input${index} = ref(${JSON.stringify(value)});\n`).join('') : ''}${markdownContents.length ? `const markdownContents = ${JSON.stringify(markdownContents)};\n` : ''}${templateContents.length ? `const templateContents = ${JSON.stringify(templateContents)};\nfunction templateAt(index: number) { return templateContents[index]; }\n` : ''}${codeSlotTexts.length ? `const codeSlotTexts = ${JSON.stringify(codeSlotTexts)};\n` : ''}${optionSets.size ? `const optionSets = [${[...optionSets.keys()].join(',')}];\nfunction optionsAt(index: number) { return optionSets[index]; }\n` : ''}</script>\n`,
         );
     }
 }

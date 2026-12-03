@@ -12,9 +12,11 @@ import type WaCarousel from '@awesome.me/webawesome/dist/components/carousel/car
 import type WaCarouselItem from '@awesome.me/webawesome/dist/components/carousel-item/carousel-item.js';
 import type WaCheckbox from '@awesome.me/webawesome/dist/components/checkbox/checkbox.js';
 import type WaCheckboxGroup from '@awesome.me/webawesome/dist/components/checkbox-group/checkbox-group.js';
+import type WaCodeHighlighter from '@awesome.me/webawesome/dist/components/code-highlighter/code-highlighter.js';
 import type WaColorPicker from '@awesome.me/webawesome/dist/components/color-picker/color-picker.js';
 import type WaComparison from '@awesome.me/webawesome/dist/components/comparison/comparison.js';
 import type WaCopyButton from '@awesome.me/webawesome/dist/components/copy-button/copy-button.js';
+import type WaCounter from '@awesome.me/webawesome/dist/components/counter/counter.js';
 import type WaDetails from '@awesome.me/webawesome/dist/components/details/details.js';
 import type WaDialog from '@awesome.me/webawesome/dist/components/dialog/dialog.js';
 import type WaDivider from '@awesome.me/webawesome/dist/components/divider/divider.js';
@@ -27,9 +29,12 @@ import type WaFormatNumber from '@awesome.me/webawesome/dist/components/format-n
 import type WaInclude from '@awesome.me/webawesome/dist/components/include/include.js';
 import type WaIntersectionObserver from '@awesome.me/webawesome/dist/components/intersection-observer/intersection-observer.js';
 import type WaKnownDate from '@awesome.me/webawesome/dist/components/known-date/known-date.js';
+import type WaLightbox from '@awesome.me/webawesome/dist/components/lightbox/lightbox.js';
+import type WaLightboxItem from '@awesome.me/webawesome/dist/components/lightbox-item/lightbox-item.js';
 import type WaMarkdown from '@awesome.me/webawesome/dist/components/markdown/markdown.js';
 import type WaMutationObserver from '@awesome.me/webawesome/dist/components/mutation-observer/mutation-observer.js';
 import type WaNumberInput from '@awesome.me/webawesome/dist/components/number-input/number-input.js';
+import type WaNumberTicker from '@awesome.me/webawesome/dist/components/number-ticker/number-ticker.js';
 import type WaOption from '@awesome.me/webawesome/dist/components/option/option.js';
 import type WaOtpInput from '@awesome.me/webawesome/dist/components/otp-input/otp-input.js';
 import type WaPage from '@awesome.me/webawesome/dist/components/page/page.js';
@@ -429,6 +434,38 @@ export interface CheckboxGroupNativeProps extends Omit<
 
 export interface CheckboxGroupProps extends CheckboxGroupNativeProps {}
 
+export interface CodeHighlighterNativeProps extends Omit<
+    HTMLAttributes,
+    | 'code'
+    | 'language'
+    | 'label'
+    | 'without-copy'
+    | 'withoutCopy'
+    | 'without-dedent'
+    | 'withoutDedent'
+    | 'wrap'
+    | 'dir'
+    | 'lang'
+    | 'onWaLoad'
+    | 'onWaError'
+> {
+    code?: WaCodeHighlighter['code'];
+    language?: WaCodeHighlighter['language'];
+    label?: WaCodeHighlighter['label'];
+    'without-copy'?: WaCodeHighlighter['withoutCopy'];
+    withoutCopy?: WaCodeHighlighter['withoutCopy'];
+    'without-dedent'?: WaCodeHighlighter['withoutDedent'];
+    withoutDedent?: WaCodeHighlighter['withoutDedent'];
+    wrap?: WaCodeHighlighter['wrap'];
+    dir?: WaCodeHighlighter['dir'];
+    lang?: WaCodeHighlighter['lang'];
+    slot?: string;
+    onWaLoad?: Upstream.WaCodeHighlighterProps['onwa-load'];
+    onWaError?: Upstream.WaCodeHighlighterProps['onwa-error'];
+}
+
+export interface CodeHighlighterProps extends CodeHighlighterNativeProps {}
+
 export interface ColorPickerNativeProps extends Omit<
     HTMLAttributes,
     | 'value'
@@ -566,6 +603,48 @@ export interface CopyButtonNativeProps extends Omit<
 }
 
 export interface CopyButtonProps extends CopyButtonNativeProps {}
+
+export interface CounterNativeProps extends Omit<
+    HTMLAttributes,
+    | 'date'
+    | 'duration'
+    | 'direction'
+    | 'label'
+    | 'largest-unit'
+    | 'largestUnit'
+    | 'smallest-unit'
+    | 'smallestUnit'
+    | 'format'
+    | 'without-labels'
+    | 'withoutLabels'
+    | 'delimiter'
+    | 'paused'
+    | 'dir'
+    | 'lang'
+    | 'valueFormatter'
+    | 'onWaFinish'
+> {
+    date?: WaCounter['date'];
+    duration?: WaCounter['duration'];
+    direction?: WaCounter['direction'];
+    label?: WaCounter['label'];
+    'largest-unit'?: WaCounter['largestUnit'];
+    largestUnit?: WaCounter['largestUnit'];
+    'smallest-unit'?: WaCounter['smallestUnit'];
+    smallestUnit?: WaCounter['smallestUnit'];
+    format?: WaCounter['format'];
+    'without-labels'?: WaCounter['withoutLabels'];
+    withoutLabels?: WaCounter['withoutLabels'];
+    delimiter?: WaCounter['delimiter'];
+    paused?: WaCounter['paused'];
+    dir?: WaCounter['dir'];
+    lang?: WaCounter['lang'];
+    valueFormatter?: WaCounter['valueFormatter'];
+    slot?: string;
+    onWaFinish?: Upstream.WaCounterProps['onwa-finish'];
+}
+
+export interface CounterProps extends CounterNativeProps {}
 
 export interface DetailsNativeProps extends Omit<
     HTMLAttributes,
@@ -1007,6 +1086,85 @@ export type KnownDateProps<T extends object = object> = Omit<KnownDateNativeProp
         'onUpdate:modelValue'?: (value: WaKnownDate['value']) => void;
     };
 
+export interface LightboxNativeProps extends Omit<
+    HTMLAttributes,
+    | 'open'
+    | 'index'
+    | 'label'
+    | 'loop'
+    | 'with-thumbnails'
+    | 'withThumbnails'
+    | 'without-navigation'
+    | 'withoutNavigation'
+    | 'without-counter'
+    | 'withoutCounter'
+    | 'without-zoom'
+    | 'withoutZoom'
+    | 'dir'
+    | 'lang'
+    | 'onWaShow'
+    | 'onWaAfterShow'
+    | 'onWaHide'
+    | 'onWaAfterHide'
+    | 'onWaItemChange'
+> {
+    open?: WaLightbox['open'];
+    index?: WaLightbox['index'];
+    label?: WaLightbox['label'];
+    loop?: WaLightbox['loop'];
+    'with-thumbnails'?: WaLightbox['withThumbnails'];
+    withThumbnails?: WaLightbox['withThumbnails'];
+    'without-navigation'?: WaLightbox['withoutNavigation'];
+    withoutNavigation?: WaLightbox['withoutNavigation'];
+    'without-counter'?: WaLightbox['withoutCounter'];
+    withoutCounter?: WaLightbox['withoutCounter'];
+    'without-zoom'?: WaLightbox['withoutZoom'];
+    withoutZoom?: WaLightbox['withoutZoom'];
+    dir?: WaLightbox['dir'];
+    lang?: WaLightbox['lang'];
+    slot?: string;
+    onWaShow?: Upstream.WaLightboxProps['onwa-show'];
+    onWaAfterShow?: Upstream.WaLightboxProps['onwa-after-show'];
+    onWaHide?: Upstream.WaLightboxProps['onwa-hide'];
+    onWaAfterHide?: Upstream.WaLightboxProps['onwa-after-hide'];
+    onWaItemChange?: Upstream.WaLightboxProps['onwa-item-change'];
+}
+
+export interface LightboxProps extends LightboxNativeProps {
+    'onUpdate:open'?: (value: WaLightbox['open']) => void;
+    'onUpdate:index'?: (value: WaLightbox['index']) => void;
+}
+
+export interface LightboxItemNativeProps extends Omit<
+    HTMLAttributes,
+    | 'type'
+    | 'src'
+    | 'srcset'
+    | 'sizes'
+    | 'alt'
+    | 'caption'
+    | 'thumbnail'
+    | 'width'
+    | 'height'
+    | 'dir'
+    | 'lang'
+> {
+    type?: WaLightboxItem['type'];
+    src?: WaLightboxItem['src'];
+    srcset?: WaLightboxItem['srcset'];
+    sizes?: WaLightboxItem['sizes'];
+    alt?: WaLightboxItem['alt'];
+    caption?: WaLightboxItem['caption'];
+    thumbnail?: WaLightboxItem['thumbnail'];
+    width?: WaLightboxItem['width'];
+    height?: WaLightboxItem['height'];
+    dir?: WaLightboxItem['dir'];
+    lang?: WaLightboxItem['lang'];
+    slot?: string;
+}
+
+export interface LightboxItemProps extends LightboxItemNativeProps {}
+
 export interface MarkdownNativeProps extends Omit<
     HTMLAttributes,
     'tab-size' | 'tabSize' | 'dir' | 'lang'
@@ -1137,6 +1295,68 @@ export type NumberInputProps<T extends object = object> = Omit<NumberInputNative
     ControlBindingProps<T, string | null, WaNumberInput['value'], 'value'> & {
         'onUpdate:modelValue'?: (value: WaNumberInput['value']) => void;
     };
+
+export interface NumberTickerNativeProps extends Omit<
+    HTMLAttributes,
+    | 'value'
+    | 'start-value'
+    | 'startValue'
+    | 'duration'
+    | 'delay'
+    | 'easing'
+    | 'eager'
+    | 'type'
+    | 'without-grouping'
+    | 'withoutGrouping'
+    | 'currency'
+    | 'currency-display'
+    | 'currencyDisplay'
+    | 'minimum-integer-digits'
+    | 'minimumIntegerDigits'
+    | 'minimum-fraction-digits'
+    | 'minimumFractionDigits'
+    | 'maximum-fraction-digits'
+    | 'maximumFractionDigits'
+    | 'minimum-significant-digits'
+    | 'minimumSignificantDigits'
+    | 'maximum-significant-digits'
+    | 'maximumSignificantDigits'
+    | 'dir'
+    | 'lang'
+    | 'valueFormatter'
+    | 'onWaFinish'
+> {
+    value?: WaNumberTicker['value'];
+    'start-value'?: WaNumberTicker['startValue'];
+    startValue?: WaNumberTicker['startValue'];
+    duration?: WaNumberTicker['duration'];
+    delay?: WaNumberTicker['delay'];
+    easing?: WaNumberTicker['easing'];
+    eager?: WaNumberTicker['eager'];
+    type?: WaNumberTicker['type'];
+    'without-grouping'?: WaNumberTicker['withoutGrouping'];
+    withoutGrouping?: WaNumberTicker['withoutGrouping'];
+    currency?: WaNumberTicker['currency'];
+    'currency-display'?: WaNumberTicker['currencyDisplay'];
+    currencyDisplay?: WaNumberTicker['currencyDisplay'];
+    'minimum-integer-digits'?: WaNumberTicker['minimumIntegerDigits'];
+    minimumIntegerDigits?: WaNumberTicker['minimumIntegerDigits'];
+    'minimum-fraction-digits'?: WaNumberTicker['minimumFractionDigits'];
+    minimumFractionDigits?: WaNumberTicker['minimumFractionDigits'];
+    'maximum-fraction-digits'?: WaNumberTicker['maximumFractionDigits'];
+    maximumFractionDigits?: WaNumberTicker['maximumFractionDigits'];
+    'minimum-significant-digits'?: WaNumberTicker['minimumSignificantDigits'];
+    minimumSignificantDigits?: WaNumberTicker['minimumSignificantDigits'];
+    'maximum-significant-digits'?: WaNumberTicker['maximumSignificantDigits'];
+    maximumSignificantDigits?: WaNumberTicker['maximumSignificantDigits'];
+    dir?: WaNumberTicker['dir'];
+    lang?: WaNumberTicker['lang'];
+    valueFormatter?: WaNumberTicker['valueFormatter'];
+    slot?: string;
+    onWaFinish?: Upstream.WaNumberTickerProps['onwa-finish'];
+}
+
+export interface NumberTickerProps extends NumberTickerNativeProps {}
 
 export interface OptionNativeProps extends Omit<
     HTMLAttributes,

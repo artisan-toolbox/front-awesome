@@ -12,6 +12,14 @@ const localeModule = 'virtual:front-awesome/web-awesome-locales';
 const resolvedLocaleModule = `\0${localeModule}`;
 const richTextEditorModule = 'components/rich-text-editor/rich-text-editor.js';
 const missingRichTextEditorModule = '\0front-awesome:missing-rich-text-editor';
+const unavailableCoreComponent = 'virtual:front-awesome/web-awesome-3.15/';
+const coreComponentsSince315 = [
+    'code-highlighter',
+    'counter',
+    'lightbox',
+    'lightbox-item',
+    'number-ticker',
+];
 
 function findDist(requireFromApp, packageName, required = false) {
     try {
@@ -45,8 +53,20 @@ export function frontAwesome({ webAwesome, translations = false } = {}) {
             const dist = proDist ?? findDist(requireFromApp, corePackage);
             selectedDist = dist;
 
+            const alias = {};
+            if (dist) {
+                for (const component of coreComponentsSince315) {
+                    const path = `components/${component}/${component}.js`;
+                    if (!existsSync(resolve(dist, path))) {
+                        alias[`${internalWebAwesome}/${path}`] =
+                            unavailableCoreComponent + component;
+                    }
+                }
+                alias[internalWebAwesome] = dist;
+            }
+
             return {
-                resolve: dist ? { alias: { [internalWebAwesome]: dist } } : undefined,
+                resolve: dist ? { alias } : undefined,
                 optimizeDeps: {
                     // Keep app and package custom elements in the same module graph in development.
                     exclude: [
@@ -59,6 +79,7 @@ export function frontAwesome({ webAwesome, translations = false } = {}) {
         },
         resolveId(source) {
             if (source === localeModule) return resolvedLocaleModule;
+            if (source.startsWith(unavailableCoreComponent)) return `\0${source}`;
             if (!source.startsWith(`${internalProWebAwesome}/`)) return;
             if (!licensedDist) {
                 const component = source.split('/')[2] ?? 'This component';
@@ -75,6 +96,12 @@ export function frontAwesome({ webAwesome, translations = false } = {}) {
         async load(id) {
             if (id === missingRichTextEditorModule) {
                 return 'throw new Error("Front Awesome RichTextEditor requires Web Awesome Pro 3.15.0 or later.");';
+            }
+            if (id.startsWith(`\0${unavailableCoreComponent}`)) {
+                const component = id.slice(unavailableCoreComponent.length + 1);
+                return `throw new Error(${JSON.stringify(
+                    `Front Awesome wa-${component} requires Web Awesome 3.15.0 or later in the selected edition.`,
+                )});`;
             }
             if (id !== resolvedLocaleModule) return;
             const translations = selectedDist ? resolve(selectedDist, 'translations') : undefined;

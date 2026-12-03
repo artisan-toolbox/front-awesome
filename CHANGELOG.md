@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Features
+
+- Add the experimental Web Awesome 3.15 wrappers `CodeHighlighter`, `Counter`, `Lightbox`, `LightboxItem`, and `NumberTicker`. Lightbox supports `v-model:open` and `v-model:index`. Front Awesome installs Web Awesome Core 3.15.0 or later. When selecting Pro, use Pro 3.15.0 or later for these wrappers.
+
+### Dependencies
+
+- Update Dapter to beta.5, Maintainer to 1.14.8, Mosaicast to 1.3.2, QZ Tray Connector to 1.5.2, and Core to 1.5.0 in the lockfile. Refresh the Composer-installed frontend packages.
+
 ## [1.0.0-beta.14] - 2026-12-02
 
 ### Fixes

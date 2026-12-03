@@ -13,9 +13,11 @@
     <CarouselItem />
     <Checkbox />
     <CheckboxGroup />
+    <CodeHighlighter />
     <ColorPicker />
     <Comparison />
     <CopyButton />
+    <Counter />
     <Details />
     <Dialog />
     <Divider />
@@ -28,9 +30,12 @@
     <Include />
     <IntersectionObserver />
     <KnownDate />
+    <Lightbox />
+    <LightboxItem />
     <Markdown />
     <MutationObserver />
     <NumberInput />
+    <NumberTicker />
     <Option />
     <OtpInput />
     <Page />
@@ -85,9 +90,11 @@ import {
     CarouselItem,
     Checkbox,
     CheckboxGroup,
+    CodeHighlighter,
     ColorPicker,
     Comparison,
     CopyButton,
+    Counter,
     Details,
     Dialog,
     Divider,
@@ -100,9 +107,12 @@ import {
     Include,
     IntersectionObserver,
     KnownDate,
+    Lightbox,
+    LightboxItem,
     Markdown,
     MutationObserver,
     NumberInput,
+    NumberTicker,
     Option,
     OtpInput,
     Page,
