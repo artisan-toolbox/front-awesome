@@ -1,10 +1,11 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.0-beta.16] - 2026-12-03
 
 ### Features
 
-- Format saved values with `useMasker()` or `$masker`. Pass any `MaskedInput` template to `format()` or `apply()`. Use strict mode to report extra characters or incomplete values with a translated `MaskError`.
+- **Format saved values with Masker** (`97e5621`)
+  Use `useMasker()` or `$masker` to format saved values. Pass any `MaskedInput` template to `format()` or `apply()`. Use strict mode to report extra characters or incomplete values with a translated `MaskError`.
 
 ## [1.0.0-beta.15] - 2026-12-03
 
@@ -345,7 +346,7 @@ Why this matters / impact:
 Compatibility/migration needs:
 - No automated migrations are indicated; instead, users should ensure they install the beta via the documented Composer constraint and review the beta notes regarding potential API changes before adopting 1.x in production.
 
-## [Unreleased]
+## [1.0.0-beta.16] - 2026-12-03
 
 - Opt in to Scroller-style edge fades with `v-scrollbar="{ shadows: true }"`. The fades follow the current scroll position on either axis.
 - Toggle a permission or role by clicking its row. Active rows use the brand palette and a check badge. Inactive rows use neutral colors and a cross badge. Keyboard users can focus an editable row and press Space.

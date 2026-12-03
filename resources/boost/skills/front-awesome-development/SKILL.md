@@ -67,7 +67,7 @@ Reload the page after changing each selector and confirm persistence. See the gr
 
 ## Web Awesome component imports
 
-The Web Awesome wrappers live under `components/WebAwesome`. Front Awesome `1.0.0-beta.15` exports 78 Core wrappers and checks them against Web Awesome Core 3.15.0. Import components such as `Checkbox`, `Select`, `Option`, `Dialog`, `Card`, `Button`, `ButtonGroup`, `Input`, `Page`, and `Icon`, and their prop types from `@artisan-toolbox/front-awesome/components/WebAwesome`, or import an individual wrapper such as `@artisan-toolbox/front-awesome/components/WebAwesome/Input.vue`. Existing `components` named imports and direct `.vue` imports remain available. `Appearance` stays in `@artisan-toolbox/front-awesome/components` because it controls the application appearance.
+The Web Awesome wrappers live under `components/WebAwesome`. Front Awesome `1.0.0-beta.15` and later export 78 Core wrappers and checks them against Web Awesome Core 3.15.0. Import components such as `Checkbox`, `Select`, `Option`, `Dialog`, `Card`, `Button`, `ButtonGroup`, `Input`, `Page`, and `Icon`, and their prop types from `@artisan-toolbox/front-awesome/components/WebAwesome`, or import an individual wrapper such as `@artisan-toolbox/front-awesome/components/WebAwesome/Input.vue`. Existing `components` named imports and direct `.vue` imports remain available. `Appearance` stays in `@artisan-toolbox/front-awesome/components` because it controls the application appearance.
 
 ### Web Awesome 3.15 wrappers
 
@@ -106,7 +106,7 @@ Set `clear-incomplete-on-blur` to clear a partial entry when the user leaves the
 
 ## Format values with Masker
 
-On a Front Awesome checkout with the Masker preview, import `useMasker` from `@artisan-toolbox/front-awesome`. Use `const masker = useMasker()` and `const cep = masker.templates.brazilian.cep()`. `masker.format('01310100', cep)` returns `01.310-100`. Pass the same `cep` object as `:mask="cep"` to `MaskedInput`. With `app.use(createFrontAwesome())`, access the helper as `$masker` in templates or `this.$masker` in Options API methods.
+With Front Awesome `1.0.0-beta.16` or later, import `useMasker` from `@artisan-toolbox/front-awesome`. Use `const masker = useMasker()` and `const cep = masker.templates.brazilian.cep()`. `masker.format('01310100', cep)` returns `01.310-100`. Pass the same `cep` object as `:mask="cep"` to `MaskedInput`. With `app.use(createFrontAwesome())`, access the helper as `$masker` in templates or `this.$masker` in Options API methods.
 
 Use `masker.apply(value, cep)` to read `raw`, `formatted`, and `complete`. Pass `{ source: 'formatted' }` when the value already includes formatting. With `{ strict: true }`, handle `MaskError.code` as `value-mismatch` for discarded characters or `incomplete` for missing required input or a rejected `isComplete` check. An invalid definition raises `invalid-mask`. Display the localized `message` to the user. Install the [localization service](https://atb.dev.br/docs/front-awesome/localization) for translated messages. The helper uses English when the catalog has no matching entry. See [Format values with Masker](https://atb.dev.br/docs/front-awesome/masker).
 
