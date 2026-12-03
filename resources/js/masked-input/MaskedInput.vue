@@ -42,8 +42,9 @@ import { inputBooleanAttributes } from '../WebAwesome/inputProps';
 import { projectNativeSlot } from '../WebAwesome/nativeSlots';
 import { useFormBridge } from '../WebAwesome/useFormBridge';
 import type { ControlBindingProps, FormBridgeValue } from '../WebAwesome/useFormBridge';
-import { editMask, formatMask, withMaskFocus } from './mask';
-import type { MaskEdit, MaskOptions, MaskState, MaskTemplate } from './mask';
+import { resolveMaskMessage, withMaskErrors } from './errors';
+import { asMaskTemplate, editMask, formatMask, resolveMaskOptions, withMaskFocus } from './mask';
+import type { MaskDefinition, MaskEdit, MaskOptions, MaskSource, MaskState } from './mask';
 
 interface NativeAttributes
     extends /* @vue-ignore */ Omit<
@@ -54,7 +55,7 @@ interface NativeAttributes
 type Props = NativeAttributes &
     Omit<MaskOptions, 'mask'> &
     ControlBindingProps<T, FormBridgeValue, string, 'value'> & {
-        mask: MaskOptions['mask'] | MaskTemplate;
+        mask: MaskDefinition;
         defaultValue?: string;
         valueMode?: 'raw' | 'formatted';
         incompleteMessage?: string;
@@ -82,37 +83,21 @@ const bridge = useFormBridge<FormBridgeValue, string>(props, {
     nativeAliases: ['value'],
     optional: true,
 });
-const template = computed<MaskTemplate>(() => {
-    const mask = props.mask;
-    return typeof mask === 'object' && mask !== null && 'mask' in mask ? mask : { mask };
-});
-const options = computed<MaskOptions>(() => {
-    const defaults = template.value;
-    return {
-        mask: typeof defaults.mask === 'function' ? defaults.mask.bind(defaults) : defaults.mask,
-        tokens: props.tokens ?? defaults.tokens,
-        guide: props.guide ?? defaults.guide,
-        guideChar: props.guideChar ?? defaults.guideChar,
-        overwrite: props.overwrite ?? defaults.overwrite,
-        prefix: props.prefix ?? defaults.prefix,
-        suffix: props.suffix ?? defaults.suffix,
-        isComplete: props.isComplete ?? defaults.isComplete?.bind(defaults),
-    };
-});
+const template = computed(() => asMaskTemplate(props.mask));
 const valueMode = computed(() => props.valueMode ?? template.value.valueMode ?? 'raw');
 const localization = inject(localizationKey, undefined);
-const incompleteMessage = computed(() => {
-    const message = props.incompleteMessage ?? template.value.incompleteMessage;
-    if (typeof message === 'string') return message;
-    if (!message || !localization) return '';
-    const translated = localization.t(message.key);
-    return translated === message.key ? '' : translated;
-});
+const getLocalization = () => localization;
+const options = computed(() =>
+    withMaskErrors(() => resolveMaskOptions(template.value, props), getLocalization),
+);
+const incompleteMessage = computed(() =>
+    resolveMaskMessage(props.incompleteMessage ?? template.value.incompleteMessage, localization),
+);
 const formId = computed(() => (typeof props.form === 'string' ? props.form : undefined));
 const binding = computed(() => (bridge.isBound.value ? (bridge.value.value ?? '') : undefined));
 const initialValue = props.defaultValue ?? binding.value ?? '';
 const initialMode = valueMode.value;
-const state = shallowRef(formatMask(binding.value ?? initialValue, options.value, valueMode.value));
+const state = shallowRef(formatValue(binding.value ?? initialValue, valueMode.value));
 const initialDisplay = state.value.formatted;
 const focused = shallowRef(false);
 const element = useTemplateRef<WaInput>('element');
@@ -236,9 +221,8 @@ function update(next: MaskState, selection?: Selection, publish = false) {
 function readBinding(preserveUnchanged = false) {
     const previous = state.value;
     const source = binding.value;
-    const next = formatMask(
+    const next = formatValue(
         source ?? previous.raw,
-        options.value,
         source === undefined ? 'raw' : valueMode.value,
         focused.value,
     );
@@ -252,6 +236,14 @@ function readBinding(preserveUnchanged = false) {
         redoStack.length = 0;
     }
     update(next);
+}
+
+function formatValue(text: string, source?: MaskSource, focus = false) {
+    return withMaskErrors(() => formatMask(text, options.value, source, focus), getLocalization);
+}
+
+function focusValue(current: MaskState, focus: boolean) {
+    return withMaskErrors(() => withMaskFocus(current, options.value, focus), getLocalization);
 }
 
 watch(binding, (value) => {
@@ -270,7 +262,7 @@ function replay(redo: boolean) {
     const entry = (redo ? redoStack : undoStack).pop();
     if (!entry) return;
     (redo ? undoStack : redoStack).push(snapshot());
-    const current = formatMask(entry.state.raw, options.value, 'raw', focused.value);
+    const current = formatValue(entry.state.raw, 'raw', focused.value);
     const selection: Selection =
         current.display === entry.state.display ? entry.selection : [current.end, current.end];
     update(current, selection, true);
@@ -300,11 +292,9 @@ function applyEdit(previous: RecordOfEdit, edit: MaskEdit) {
     const selection: Selection = previous.state.raw
         ? edit.selection
         : [previous.state.end, previous.state.end];
-    const { state: next, caret } = editMask(
-        previous.state,
-        { ...edit, selection },
-        options.value,
-        focused.value,
+    const { state: next, caret } = withMaskErrors(
+        () => editMask(previous.state, { ...edit, selection }, options.value, focused.value),
+        getLocalization,
     );
     if (next.raw !== previous.state.raw || next.formatted !== previous.state.formatted)
         remember(previous);
@@ -351,7 +341,7 @@ function onInput(event: Event) {
 function adoptText(text: string) {
     if (text === editableText(state.value)) return;
     const previous = snapshot();
-    const current = formatMask(text, options.value, 'formatted', focused.value);
+    const current = formatValue(text, 'formatted', focused.value);
     if (current.raw !== previous.state.raw || current.formatted !== previous.state.formatted)
         remember(previous);
     update(current, undefined, true);
@@ -395,7 +385,7 @@ function changeFocus(value: boolean) {
     if (input && !composition) adoptText(input.value);
     focused.value = value;
     const previous = snapshot();
-    const next = withMaskFocus(previous.state, options.value, value);
+    const next = focusValue(previous.state, value);
     if (
         !value &&
         props.clearIncompleteOnBlur &&
@@ -405,7 +395,7 @@ function changeFocus(value: boolean) {
         !next.complete
     ) {
         remember(previous);
-        update(formatMask('', options.value), undefined, true);
+        update(formatValue(''), undefined, true);
         return;
     }
     const position = (offset: number) => {
@@ -436,11 +426,7 @@ function onReset(event: Event) {
         if (!active || event.defaultPrevented) return;
         undoStack.length = 0;
         redoStack.length = 0;
-        update(
-            formatMask(initialValue, options.value, initialMode, focused.value),
-            undefined,
-            true,
-        );
+        update(formatValue(initialValue, initialMode, focused.value), undefined, true);
     });
 }
 
@@ -468,7 +454,7 @@ onMounted(async () => {
     if (input.value !== state.value.formatted && input.value !== initialDisplay)
         adoptText(input.value);
     focused.value = input.matches(':focus');
-    update(withMaskFocus(state.value, options.value, focused.value));
+    update(focusValue(state.value, focused.value));
 });
 
 onBeforeUnmount(() => {

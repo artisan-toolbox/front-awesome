@@ -1,6 +1,6 @@
 ---
 name: front-awesome-development
-description: Use Front Awesome Vue and Inertia form controls, masked text fields, layouts, icons, Laravel-source translations, backend display and currency preferences, optional Dapter DataView, QZ printing, and theme integrations in Laravel applications.
+description: Use Front Awesome Vue and Inertia form controls, Masker and masked text fields, layouts, icons, Laravel-source translations, backend display and currency preferences, optional Dapter DataView, QZ printing, and theme integrations in Laravel applications.
 ---
 
 # Front Awesome development
@@ -103,6 +103,12 @@ Initialize Inertia fields with strings that match the selected value mode. Raw m
 Use `default-value` to initialize an unbound field or set the native form reset value. A bound field displays its model at startup. Listen to `mask-change` for the raw and formatted strings and completion state after a user edit.
 
 Set `clear-incomplete-on-blur` to clear a partial entry when the user leaves the field. Use `incomplete-message` to prevent native form submission with a partial value. Give each field a label and describe its accepted format. Keep domain validation on the server. See the [MaskedInput guide](https://atb.dev.br/docs/front-awesome/web-awesome/components/forms/masked-input) for optional groups, dynamic phone formats, and CPF and alphanumeric CNPJ.
+
+## Format values with Masker
+
+On a Front Awesome checkout with the Masker preview, import `useMasker` from `@artisan-toolbox/front-awesome`. Use `const masker = useMasker()` and `const cep = masker.templates.brazilian.cep()`. `masker.format('01310100', cep)` returns `01.310-100`. Pass the same `cep` object as `:mask="cep"` to `MaskedInput`. With `app.use(createFrontAwesome())`, access the helper as `$masker` in templates or `this.$masker` in Options API methods.
+
+Use `masker.apply(value, cep)` to read `raw`, `formatted`, and `complete`. Pass `{ source: 'formatted' }` when the value already includes formatting. With `{ strict: true }`, handle `MaskError.code` as `value-mismatch` for discarded characters or `incomplete` for missing required input or a rejected `isComplete` check. An invalid definition raises `invalid-mask`. Display the localized `message` to the user. Install the [localization service](https://atb.dev.br/docs/front-awesome/localization) for translated messages. The helper uses English when the catalog has no matching entry. See [Format values with Masker](https://atb.dev.br/docs/front-awesome/masker).
 
 ## Page layouts
 

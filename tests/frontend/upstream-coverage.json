@@ -864,7 +864,7 @@
         },
         {
           "file": "tests/frontend/masked-input.browser.test.ts",
-          "title": "hydrates a formatted v-model and applies late model assignments without emitting edits"
+          "title": "hydrates a formatted v-model and Masker outputs without emitting edits"
         },
         {
           "file": "tests/frontend/native-slot-updates.browser.test.ts",

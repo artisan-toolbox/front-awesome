@@ -3,6 +3,11 @@
 declare(strict_types=1);
 
 return [
+    'errors' => [
+        'invalidDefinition' => 'La definición de la máscara no es válida.',
+        'valueMismatch' => 'El valor no se ajusta a la máscara.',
+        'incompleteValue' => 'Ingresa un valor completo para la máscara.',
+    ],
     'brazilian' => [
         'incomplete' => [
             'cpf' => 'Ingresa los once dígitos del CPF.',

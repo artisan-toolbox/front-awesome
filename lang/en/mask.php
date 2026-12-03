@@ -3,6 +3,11 @@
 declare(strict_types=1);
 
 return [
+    'errors' => [
+        'invalidDefinition' => 'The mask definition is invalid.',
+        'valueMismatch' => 'The value does not fit the mask.',
+        'incompleteValue' => 'Enter a complete value for the mask.',
+    ],
     'brazilian' => [
         'incomplete' => [
             'cpf' => 'Enter all eleven CPF digits.',

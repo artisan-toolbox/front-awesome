@@ -276,8 +276,8 @@
     "examples:generate:pro": "node scripts/generate-upstream-scenarios.mjs --pro && node scripts/generate-upstream-scenarios.mjs --coverage",
     "examples:check": "node scripts/generate-upstream-scenarios.mjs --check && node scripts/generate-upstream-scenarios.mjs --coverage --check",
     "examples:check:pro": "node scripts/generate-upstream-scenarios.mjs --pro --check && node scripts/generate-upstream-scenarios.mjs --coverage --check",
-    "translations:generate": "node scripts/generate-printing-messages.mjs && node scripts/generate-localization-casing.mjs",
-    "translations:check": "node scripts/generate-printing-messages.mjs --check && node scripts/generate-localization-casing.mjs --check"
+    "translations:generate": "node scripts/generate-printing-messages.mjs && node scripts/generate-mask-messages.mjs && node scripts/generate-localization-casing.mjs",
+    "translations:check": "node scripts/generate-printing-messages.mjs --check && node scripts/generate-mask-messages.mjs --check && node scripts/generate-localization-casing.mjs --check"
   },
   "dependencies": {
     "@awesome.me/webawesome": "^3.15.0",

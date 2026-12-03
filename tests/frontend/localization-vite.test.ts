@@ -73,6 +73,30 @@ test('exports through the real Laravel command before a clean Vite build scans J
             'Ingresa los ocho dígitos del código postal.',
         );
         expect(catalog.locales['pt-BR'].messages[cepKey]).toBe('Digite os oito dígitos do CEP.');
+        for (const [locale, values] of Object.entries({
+            en: [
+                'The mask definition is invalid.',
+                'The value does not fit the mask.',
+                'Enter a complete value for the mask.',
+            ],
+            es: [
+                'La definición de la máscara no es válida.',
+                'El valor no se ajusta a la máscara.',
+                'Ingresa un valor completo para la máscara.',
+            ],
+            'pt-BR': [
+                'A definição da máscara é inválida.',
+                'O valor não corresponde à máscara.',
+                'Digite um valor completo para a máscara.',
+            ],
+        })) {
+            const keys = ['invalidDefinition', 'valueMismatch', 'incompleteValue'];
+            expect(
+                keys.map(
+                    (key) => catalog.locales[locale].messages[`front-awesome::mask.errors.${key}`],
+                ),
+            ).toEqual(values);
+        }
     } finally {
         await rm(root, { recursive: true, force: true });
     }

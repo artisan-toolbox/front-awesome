@@ -19,6 +19,8 @@ import { toastKey, toastService } from './WebAwesome/toast';
 import type { ToastService } from './WebAwesome/toast';
 import { initializeAppearance } from './preferences/appearance';
 import type { PreferencesService } from './preferences/types';
+import { createMasker, maskerKey } from './masked-input/masker';
+import type { Masker } from './masked-input/masker';
 import { useMaskTemplate, useMaskTemplates } from './masked-input/templates';
 import {
     createScrollbarDirective,
@@ -68,11 +70,16 @@ export type {
 export type { InputAttributes, InputProps } from './WebAwesome/inputProps';
 export { default as MaskedInput } from './masked-input/MaskedInput.vue';
 export { useMaskTemplate, useMaskTemplates };
+export { useMasker } from './masked-input/masker';
+export type { Masker, MaskerOptions, MaskResult } from './masked-input/masker';
+export { MaskError } from './masked-input/errors';
+export type { MaskErrorCode } from './masked-input/errors';
 export type {
     Mask,
     MaskCell,
     MaskChoices,
     MaskContext,
+    MaskDefinition,
     MaskInputMode,
     MaskOptions,
     MaskPattern,
@@ -94,6 +101,7 @@ export interface FrontAwesomeServices {
     toast: ToastService;
     dataView?: ResolvedDataViewOptions;
     localization?: LocalizationService;
+    masker?: Masker;
     preferences?: PreferencesService;
 }
 
@@ -104,6 +112,7 @@ export interface FrontAwesomePrinting {
 declare module 'vue' {
     interface ComponentCustomProperties {
         $frontAwesome: FrontAwesomeServices;
+        $masker: Masker;
         $maskTemplates: ReturnType<typeof useMaskTemplate>;
     }
 
@@ -146,17 +155,23 @@ export function createFrontAwesome({
     const configuredScrollbar = createScrollbarDirective(scrollbar);
     return {
         install(app) {
+            const masker = createMasker(
+                () => app.config.globalProperties.$frontAwesome.localization,
+            );
             app.directive('scrollbar', configuredScrollbar);
             app.directive('fa-scrollbar', legacyScrollbarDirective);
             app.provide(dataViewOptionsKey, dataViewOptions);
             app.provide(optionDefaultsKey, { optionValue, optionLabel });
             app.provide(scrollbarDirectiveKey, configuredScrollbar);
             app.provide(toastKey, toastService);
+            app.provide(maskerKey, masker);
             app.config.globalProperties.$frontAwesome = {
                 ...app.config.globalProperties.$frontAwesome,
                 toast: toastService,
                 dataView: dataViewOptions,
+                masker,
             };
+            app.config.globalProperties.$masker = masker;
             app.config.globalProperties.$maskTemplates = useMaskTemplate();
             if (preferences) preferences.install(app);
             if (localization) localization.install(app);

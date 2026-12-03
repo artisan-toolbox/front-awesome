@@ -43,6 +43,33 @@ export interface MaskTemplate extends Readonly<MaskOptions> {
     readonly incompleteMessage?: string | Readonly<{ key: string }>;
 }
 
+export type MaskDefinition = Mask | MaskTemplate;
+export type MaskSource = NonNullable<MaskTemplate['valueMode']>;
+
+export function asMaskTemplate(mask: MaskDefinition): MaskTemplate {
+    return typeof mask === 'object' && mask !== null && 'mask' in mask ? mask : { mask };
+}
+
+export function resolveMaskOptions(
+    template: MaskTemplate,
+    overrides: Omit<MaskOptions, 'mask'> = {},
+): MaskOptions {
+    const completionOverride = overrides.isComplete;
+    const isComplete = completionOverride ?? template.isComplete;
+    if (isComplete != null && typeof isComplete !== 'function')
+        syntax('isComplete must be a function.');
+    return {
+        mask: typeof template.mask === 'function' ? template.mask.bind(template) : template.mask,
+        tokens: overrides.tokens ?? template.tokens,
+        guide: overrides.guide ?? template.guide,
+        guideChar: overrides.guideChar ?? template.guideChar,
+        overwrite: overrides.overwrite ?? template.overwrite,
+        prefix: overrides.prefix ?? template.prefix,
+        suffix: overrides.suffix ?? template.suffix,
+        isComplete: completionOverride ?? isComplete?.bind(template),
+    };
+}
+
 export interface MaskState {
     raw: string;
     formatted: string;
@@ -69,8 +96,10 @@ const builtins: Readonly<Record<string, RegExp>> = {
     '*': /[\p{L}\p{N}]/u,
 };
 
+export class InvalidMaskDefinition extends TypeError {}
+
 function syntax(message: string): never {
-    throw new TypeError(`Front Awesome MaskedInput: ${message}`);
+    throw new InvalidMaskDefinition(`Front Awesome MaskedInput: ${message}`);
 }
 
 function parsePattern(pattern: string, tokens: MaskOptions['tokens']) {
@@ -125,13 +154,23 @@ const customPatternCaches = new WeakMap<
 >();
 
 function tokenParts(token: TokenDefinition): MaskToken {
-    return 'accept' in token ? token : { accept: token };
+    if (!token || typeof token !== 'object') syntax('a token needs a regular expression.');
+    const definition = 'accept' in token ? token : { accept: token };
+    if (
+        typeof definition.accept?.source !== 'string' ||
+        typeof definition.accept.flags !== 'string'
+    )
+        syntax('a token needs a regular expression.');
+    if (definition.transform !== undefined && typeof definition.transform !== 'function')
+        syntax('a token transform must be a function.');
+    return definition;
 }
 
 function compile(pattern: MaskPattern, tokens: MaskOptions['tokens']) {
     let cache = patternCache;
     const unchanged: StructuredProgram['unchanged'] = [];
     if (typeof pattern !== 'string') {
+        if (!Array.isArray(pattern?.parts)) syntax('provide a pattern string or a parts array.');
         const cached = structuredPatterns.get(pattern);
         if (cached?.unchanged.every((check) => check())) return cached.steps;
         const root = pattern.parts;
@@ -163,6 +202,7 @@ function compile(pattern: MaskPattern, tokens: MaskOptions['tokens']) {
     }
     const steps: Step[] = [];
     function append(parts: readonly MaskCell[], groups: readonly number[]) {
+        if (!Array.isArray(parts)) syntax('an optional group needs a parts array.');
         if (typeof pattern !== 'string') {
             const original = [...parts];
             unchanged.push(
@@ -172,6 +212,8 @@ function compile(pattern: MaskPattern, tokens: MaskOptions['tokens']) {
             );
         }
         for (const part of parts) {
+            if (typeof part !== 'string' && (!part || typeof part !== 'object'))
+                syntax('a mask cell needs a literal, a token, or an optional group.');
             if (typeof part === 'string') {
                 if (!part) continue;
                 if (/[\r\n]/.test(part)) syntax('mask literals must fit on one line.');
@@ -192,9 +234,18 @@ function compile(pattern: MaskPattern, tokens: MaskOptions['tokens']) {
                 const { accept, transform } = tokenParts(part);
                 if (typeof pattern !== 'string' && 'accept' in part)
                     unchanged.push(() => part.accept === accept && part.transform === transform);
+                const source = `^(?:${accept.source})$`;
+                const flags = accept.flags.replace(/[gy]/g, '');
+                let expression: RegExp;
+                try {
+                    expression = new RegExp(source, flags);
+                } catch (error) {
+                    if (!(error instanceof SyntaxError)) throw error;
+                    syntax('a token needs a valid regular expression.');
+                }
                 steps.push({
                     kind: 'cell',
-                    accept: new RegExp(`^(?:${accept.source})$`, accept.flags.replace(/[gy]/g, '')),
+                    accept: expression,
                     transform,
                     groups,
                 });
@@ -343,7 +394,12 @@ function match(steps: Step[], input: Input) {
             }
         }
     }
-    return { steps, path: best, complete };
+    return {
+        steps,
+        path: best,
+        complete,
+        discarded: input.characters.length - best.count - best.literals,
+    };
 }
 
 function candidates(
@@ -353,8 +409,12 @@ function candidates(
 ): readonly MaskPattern[] {
     const choices =
         typeof options.mask === 'function' ? options.mask(proposed, context) : options.mask;
-    if (typeof choices === 'string' || 'parts' in choices) return [choices];
-    if (!choices.length) syntax('provide at least one candidate mask.');
+    if (
+        typeof choices === 'string' ||
+        (choices && typeof choices === 'object' && 'parts' in choices)
+    )
+        return [choices];
+    if (!Array.isArray(choices) || !choices.length) syntax('provide at least one candidate mask.');
     return choices;
 }
 
@@ -460,7 +520,7 @@ function withoutAffixes(text: string, options: MaskOptions) {
 export function formatMask(
     text: string,
     options: MaskOptions,
-    source: 'raw' | 'formatted' = 'raw',
+    source: MaskSource = 'raw',
     focused = false,
 ): MaskState {
     const proposed = source === 'formatted' ? withoutAffixes(text, options) : text;

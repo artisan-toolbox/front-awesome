@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Features
+
+- Format saved values with `useMasker()` or `$masker`. Pass any `MaskedInput` template to `format()` or `apply()`. Use strict mode to report extra characters or incomplete values with a translated `MaskError`.
+
 ## [1.0.0-beta.15] - 2026-12-03
 
 ### Features

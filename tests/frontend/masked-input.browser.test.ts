@@ -1,8 +1,13 @@
 import { useForm } from '@inertiajs/vue3';
 import { expect, onTestFinished, test, vi } from 'vite-plus/test';
 import { page, userEvent } from 'vitest/browser';
-import { createApp, createSSRApp, h, nextTick, reactive, shallowRef } from 'vue';
-import { useMaskTemplate, useMaskTemplates } from '@artisan-toolbox/front-awesome';
+import { createApp, createSSRApp, defineComponent, h, nextTick, reactive, shallowRef } from 'vue';
+import {
+    createFrontAwesome,
+    useMasker,
+    useMaskTemplate,
+    useMaskTemplates,
+} from '@artisan-toolbox/front-awesome';
 import type { MaskOptions, MaskTemplate } from '@artisan-toolbox/front-awesome';
 import MaskedInput from '@artisan-toolbox/front-awesome/components/MaskedInput.vue';
 import { createLocalization } from '@artisan-toolbox/front-awesome/localization';
@@ -117,7 +122,9 @@ test('updates a Brazilian postal code validation message as the locale changes',
                 }),
                 h('button', { type: 'submit' }, 'Save CEP'),
             ]),
-    }).use(localization);
+    })
+        .use(createFrontAwesome())
+        .use(localization);
     document.body.append(container);
     onTestFinished(() => {
         app.unmount();
@@ -125,6 +132,8 @@ test('updates a Brazilian postal code validation message as the locale changes',
         document.documentElement.lang = originalLocale;
     });
     app.mount(container);
+    const masker = app.runWithContext(useMasker);
+    const template = masker.templates.brazilian.cep();
     const element = container.querySelector('wa-input');
     if (!element) throw new Error('Expected a CEP field.');
     await inputReady(element);
@@ -133,16 +142,43 @@ test('updates a Brazilian postal code validation message as the locale changes',
     expect(element.checkValidity()).toBe(true);
     await field.fill('013');
     expect(element.validationMessage).toBe('Enter all eight digits.');
+    expect(() => masker.format('013', template, { strict: true })).toThrow(
+        'Enter all eight digits.',
+    );
     localization.setLocale('es');
     await expect.poll(() => element.validationMessage).toBe('Ingresa los ocho dígitos.');
+    expect(() => masker.format('013', template, { strict: true })).toThrow(
+        'Ingresa los ocho dígitos.',
+    );
     await button.click();
     expect(submit).not.toHaveBeenCalled();
     await field.fill('01310100');
     await expect.element(field).toHaveValue('01.310-100');
+    expect(masker.format('01310100', template)).toBe('01.310-100');
     expect(element.validationMessage).toBe('');
     expect(new FormData(element.form ?? undefined).get('cep')).toBe('01310100');
     await button.click();
     expect(submit).toHaveBeenCalledOnce();
+    element.form?.reset();
+    await expect.element(field).toHaveValue('');
+    expect(new FormData(element.form ?? undefined).get('cep')).toBe('');
+
+    await field.click();
+    await userEvent.keyboard('01310100');
+    await expect.element(field).toHaveValue('01.310-100');
+    const native = field.element();
+    if (!(native instanceof HTMLInputElement)) throw new Error('Expected the native input.');
+    native.select();
+    const pasted = '04.000-000';
+    const paste = { inputType: 'insertFromPaste', data: pasted, bubbles: true };
+    native.dispatchEvent(new InputEvent('beforeinput', paste));
+    native.value = pasted;
+    native.dispatchEvent(new InputEvent('input', paste));
+    expect(masker.format(pasted, template, { source: 'formatted', strict: true })).toBe(
+        '04.000-000',
+    );
+    await expect.element(field).toHaveValue('04.000-000');
+    expect(new FormData(element.form ?? undefined).get('cep')).toBe('04000000');
 });
 
 test('uses a late raw model assignment on startup and preserves the explicit reset value', async () => {
@@ -178,18 +214,20 @@ test('uses a late raw model assignment on startup and preserves the explicit res
     expect(state.value).toBe('04000000');
 });
 
-test('hydrates a formatted v-model and applies late model assignments without emitting edits', async () => {
+test('hydrates a formatted v-model and Masker outputs without emitting edits', async () => {
     const { renderToString } = await import('vue/server-renderer');
     const state = reactive<{ value: string | null | undefined }>({ value: '01.23' });
     const modelUpdates = vi.fn();
     const edits = vi.fn();
-    const component = {
-        render: () =>
-            h('form', [
+    const pattern = ['##-##', '##.##'];
+    const component = defineComponent({
+        setup: () => ({ masker: useMasker() }),
+        render() {
+            return h('form', [
                 h(MaskedInput, {
                     label: 'Saved code',
                     name: 'code',
-                    mask: ['##-##', '##.##'],
+                    mask: pattern,
                     valueMode: 'formatted',
                     guide: 'focus',
                     modelValue: state.value,
@@ -197,14 +235,27 @@ test('hydrates a formatted v-model and applies late model assignments without em
                     onMaskChange: edits,
                 }),
                 h('button', { type: 'button' }, 'Next'),
-            ]),
-    };
+                h(
+                    'output',
+                    { 'data-testid': 'local-masker' },
+                    this.masker.format(state.value ?? '', pattern, { source: 'formatted' }),
+                ),
+                h(
+                    'output',
+                    { 'data-testid': 'global-masker' },
+                    this.$masker.format(state.value ?? '', pattern, { source: 'formatted' }),
+                ),
+            ]);
+        },
+    });
     const container = document.createElement('div');
-    container.innerHTML = await renderToString(createSSRApp(component));
+    const server = createSSRApp(component);
+    server.config.globalProperties.$masker = useMasker();
+    container.innerHTML = await renderToString(server);
     const element = container.querySelector('wa-input');
     if (!element) throw new Error('Expected the server-rendered masked input.');
     document.body.append(container);
-    const app = createSSRApp(component);
+    const app = createSSRApp(component).use(createFrontAwesome());
     const warnings: string[] = [];
     app.config.warnHandler = (message) => warnings.push(message);
     onTestFinished(() => {
@@ -215,6 +266,8 @@ test('hydrates a formatted v-model and applies late model assignments without em
     await inputReady(element);
     const field = page.getByRole('textbox', { name: 'Saved code' });
     await expect.element(field).toHaveValue('01.23');
+    await expect.element(page.getByTestId('local-masker')).toHaveTextContent('01.23');
+    await expect.element(page.getByTestId('global-masker')).toHaveTextContent('01.23');
     expect(container.querySelector('wa-input')).toBe(element);
     expect(new FormData(element.form ?? undefined).get('code')).toBe('01.23');
     await field.click();
@@ -232,6 +285,8 @@ test('hydrates a formatted v-model and applies late model assignments without em
     await expect.element(field).toHaveValue('');
     state.value = await Promise.resolve('00-07');
     await expect.element(field).toHaveValue('00-07');
+    await expect.element(page.getByTestId('local-masker')).toHaveTextContent('00-07');
+    await expect.element(page.getByTestId('global-masker')).toHaveTextContent('00-07');
     expect(new FormData(element.form ?? undefined).get('code')).toBe('00-07');
     expect(warnings).toEqual([]);
     expect(modelUpdates).not.toHaveBeenCalled();
