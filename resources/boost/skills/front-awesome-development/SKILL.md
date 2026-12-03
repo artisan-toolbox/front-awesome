@@ -67,11 +67,11 @@ Reload the page after changing each selector and confirm persistence. See the gr
 
 ## Web Awesome component imports
 
-The Web Awesome wrappers live under `components/WebAwesome`. The current source exports 78 Core wrappers and checks them against Web Awesome Core 3.15.0. Confirm the installed revision before using a source preview. Import components such as `Checkbox`, `Select`, `Option`, `Dialog`, `Card`, `Button`, `ButtonGroup`, `Input`, `Page`, and `Icon`, and their prop types from `@artisan-toolbox/front-awesome/components/WebAwesome`, or import an individual wrapper such as `@artisan-toolbox/front-awesome/components/WebAwesome/Input.vue`. Existing `components` named imports and direct `.vue` imports remain available. `Appearance` stays in `@artisan-toolbox/front-awesome/components` because it controls the application appearance.
+The Web Awesome wrappers live under `components/WebAwesome`. Front Awesome `1.0.0-beta.15` exports 78 Core wrappers and checks them against Web Awesome Core 3.15.0. Import components such as `Checkbox`, `Select`, `Option`, `Dialog`, `Card`, `Button`, `ButtonGroup`, `Input`, `Page`, and `Icon`, and their prop types from `@artisan-toolbox/front-awesome/components/WebAwesome`, or import an individual wrapper such as `@artisan-toolbox/front-awesome/components/WebAwesome/Input.vue`. Existing `components` named imports and direct `.vue` imports remain available. `Appearance` stays in `@artisan-toolbox/front-awesome/components` because it controls the application appearance.
 
 ### Web Awesome 3.15 wrappers
 
-In the Front Awesome source preview, import `CodeHighlighter`, `Counter`, `Lightbox`, `LightboxItem`, and `NumberTicker` from `@artisan-toolbox/front-awesome/components/WebAwesome`. These experimental components require 3.15.0 or later in the selected Web Awesome edition. Keep the existing Vite plugin and styles.
+With Front Awesome `1.0.0-beta.15` or later, import `CodeHighlighter`, `Counter`, `Lightbox`, `LightboxItem`, and `NumberTicker` from `@artisan-toolbox/front-awesome/components/WebAwesome`. These experimental components require 3.15.0 or later in the selected Web Awesome edition. Keep the existing Vite plugin and styles.
 
 - Pass a string to `CodeHighlighter` with `:code="source"` to keep its whitespace and markup. Set `language="html"` to highlight HTML. The built-in copy control copies the source. When serving an on-demand grammar, configure the Web Awesome asset base path.
 - Pass `:duration="5000"` to `Counter` for a five-second countdown or bind an ISO date or a `Date` instance. Set `direction="up"` to show elapsed time. Use `@wa-finish` for a running countdown and bind `:paused` to pause and resume.

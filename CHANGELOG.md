@@ -1,10 +1,11 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.0-beta.15] - 2026-12-03
 
 ### Features
 
-- Add the experimental Web Awesome 3.15 wrappers `CodeHighlighter`, `Counter`, `Lightbox`, `LightboxItem`, and `NumberTicker`. Lightbox supports `v-model:open` and `v-model:index`. Front Awesome installs Web Awesome Core 3.15.0 or later. When selecting Pro, use Pro 3.15.0 or later for these wrappers.
+- **Add the Web Awesome 3.15 Core wrappers** (`ba618a2`)
+  Front Awesome adds the experimental Web Awesome 3.15 wrappers `CodeHighlighter`, `Counter`, `Lightbox`, `LightboxItem`, and `NumberTicker`. Lightbox supports `v-model:open` and `v-model:index`. Front Awesome installs Web Awesome Core 3.15.0 or later. When selecting Pro, use Pro 3.15.0 or later for these wrappers.
 
 ### Dependencies
 
