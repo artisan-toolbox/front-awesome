@@ -4,7 +4,11 @@ import { isDeepStrictEqual } from 'node:util';
 import { format } from 'vite-plus/fmt';
 import ts from 'typescript';
 import { compileScript, parse } from 'vue/compiler-sfc';
-import { requireRichTextEditor, usesProLicense } from './web-awesome-edition.mjs';
+import {
+    isExportedCoreComponent,
+    requireRichTextEditor,
+    usesProLicense,
+} from './web-awesome-edition.mjs';
 import { webAwesomeModels } from './web-awesome-models.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -21,7 +25,13 @@ const coreManifest = JSON.parse(
     ),
 );
 const manifest = JSON.parse(readFileSync(resolve(editionDist, 'custom-elements.json'), 'utf8'));
+const { exports } = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
 const existing = new Set(['Button', 'ButtonGroup', 'Input', 'Icon', 'Tag']);
+// Web Awesome 3.16 omits these declared fields from its public manifest.
+const legacyAttributes = {
+    Carousel: { slides: 'slides', currentSlide: 'currentSlide' },
+    QrCode: { 'image-padding': 'imagePadding' },
+};
 const propertyInputs = {
     Chart: ['config'],
     BarChart: ['config'],
@@ -83,7 +93,13 @@ const editorEventTypes = {
 const declarations = manifest.modules.flatMap((module) => module.declarations ?? []);
 if (pro) requireRichTextEditor(declarations);
 const definitions = declarations
-    .filter(({ tagName }) => tagName && (!pro || usesProLicense(editionDist, tagName)))
+    .filter(
+        ({ tagName, name }) =>
+            tagName &&
+            (pro
+                ? usesProLicense(editionDist, tagName)
+                : isExportedCoreComponent(exports, name.replace(/^Wa/, ''))),
+    )
     .map((declaration) => {
         const name = declaration.name.replace(/^Wa/, '');
         const attributes = (declaration.attributes ?? [])
@@ -100,6 +116,10 @@ const definitions = declarations
                 boolean: attribute.type?.text === 'boolean',
                 enumerated: ['spellcheck', 'autocorrect'].includes(attribute.name),
             }));
+        for (const [attribute, property] of Object.entries(legacyAttributes[name] ?? {})) {
+            if (!attributes.some((entry) => entry.attribute === attribute))
+                attributes.push({ attribute, property, boolean: false, enumerated: false });
+        }
         if (name === 'Page' && !attributes.some(({ attribute }) => attribute === 'disable-sticky'))
             attributes.push({
                 attribute: 'disable-sticky',

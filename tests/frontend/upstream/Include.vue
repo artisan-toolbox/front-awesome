@@ -15,6 +15,9 @@
             <Include data-upstream-index="0" src="#greeting"></Include>
         </template>
         <template v-if="scenario === 'include-4'">
+            <Include data-upstream-index="0" src="/manual.html#install" without-fragment></Include>
+        </template>
+        <template v-if="scenario === 'include-5'">
             <Include data-upstream-index="0" src="/assets/examples/include.html"></Include>
         </template>
     </div>

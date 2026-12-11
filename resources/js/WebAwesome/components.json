@@ -741,18 +741,6 @@
         "enumerated": false
       },
       {
-        "attribute": "slides",
-        "property": "slides",
-        "boolean": false,
-        "enumerated": false
-      },
-      {
-        "attribute": "currentSlide",
-        "property": "currentSlide",
-        "boolean": false,
-        "enumerated": false
-      },
-      {
         "attribute": "navigation",
         "property": "navigation",
         "boolean": true,
@@ -809,6 +797,18 @@
       {
         "attribute": "lang",
         "property": "lang",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "slides",
+        "property": "slides",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "currentSlide",
+        "property": "currentSlide",
         "boolean": false,
         "enumerated": false
       }
@@ -2195,6 +2195,12 @@
       {
         "attribute": "allow-scripts",
         "property": "allowScripts",
+        "boolean": true,
+        "enumerated": false
+      },
+      {
+        "attribute": "without-fragment",
+        "property": "withoutFragment",
         "boolean": true,
         "enumerated": false
       },
@@ -3966,12 +3972,6 @@
         "enumerated": false
       },
       {
-        "attribute": "image-padding",
-        "property": "imagePadding",
-        "boolean": false,
-        "enumerated": false
-      },
-      {
         "attribute": "dir",
         "property": "dir",
         "boolean": false,
@@ -3980,6 +3980,12 @@
       {
         "attribute": "lang",
         "property": "lang",
+        "boolean": false,
+        "enumerated": false
+      },
+      {
+        "attribute": "image-padding",
+        "property": "imagePadding",
         "boolean": false,
         "enumerated": false
       }

@@ -302,8 +302,6 @@ export interface CardProps extends CardNativeProps {}
 export interface CarouselNativeProps extends Omit<
     HTMLAttributes,
     | 'loop'
-    | 'slides'
-    | 'currentSlide'
     | 'navigation'
     | 'pagination'
     | 'autoplay'
@@ -318,11 +316,11 @@ export interface CarouselNativeProps extends Omit<
     | 'mouseDragging'
     | 'dir'
     | 'lang'
+    | 'slides'
+    | 'currentSlide'
     | 'onWaSlideChange'
 > {
     loop?: WaCarousel['loop'];
-    slides?: WaCarousel['slides'];
-    currentSlide?: WaCarousel['currentSlide'];
     navigation?: WaCarousel['navigation'];
     pagination?: WaCarousel['pagination'];
     autoplay?: WaCarousel['autoplay'];
@@ -337,6 +335,8 @@ export interface CarouselNativeProps extends Omit<
     mouseDragging?: WaCarousel['mouseDragging'];
     dir?: WaCarousel['dir'];
     lang?: WaCarousel['lang'];
+    slides?: WaCarousel['slides'];
+    currentSlide?: WaCarousel['currentSlide'];
     slot?: string;
     onWaSlideChange?: Upstream.WaCarouselProps['onwa-slide-change'];
 }
@@ -970,6 +970,8 @@ export interface IncludeNativeProps extends Omit<
     | 'mode'
     | 'allow-scripts'
     | 'allowScripts'
+    | 'without-fragment'
+    | 'withoutFragment'
     | 'dir'
     | 'lang'
     | 'onWaLoad'
@@ -979,6 +981,8 @@ export interface IncludeNativeProps extends Omit<
     mode?: WaInclude['mode'];
     'allow-scripts'?: WaInclude['allowScripts'];
     allowScripts?: WaInclude['allowScripts'];
+    'without-fragment'?: WaInclude['withoutFragment'];
+    withoutFragment?: WaInclude['withoutFragment'];
     dir?: WaInclude['dir'];
     lang?: WaInclude['lang'];
     slot?: string;
@@ -1700,10 +1704,10 @@ export interface QrCodeNativeProps extends Omit<
     | 'imageBackground'
     | 'image-coverage'
     | 'imageCoverage'
-    | 'image-padding'
-    | 'imagePadding'
     | 'dir'
     | 'lang'
+    | 'image-padding'
+    | 'imagePadding'
 > {
     value?: WaQrCode['value'];
     label?: WaQrCode['label'];
@@ -1718,10 +1722,10 @@ export interface QrCodeNativeProps extends Omit<
     imageBackground?: WaQrCode['imageBackground'];
     'image-coverage'?: WaQrCode['imageCoverage'];
     imageCoverage?: WaQrCode['imageCoverage'];
-    'image-padding'?: WaQrCode['imagePadding'];
-    imagePadding?: WaQrCode['imagePadding'];
     dir?: WaQrCode['dir'];
     lang?: WaQrCode['lang'];
+    'image-padding'?: WaQrCode['imagePadding'];
+    imagePadding?: WaQrCode['imagePadding'];
     slot?: string;
 }
 

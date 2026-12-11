@@ -25,6 +25,8 @@ Use the application's Web Awesome theme and `--wa-*` tokens. Keep theme selectio
 
 Add `frontAwesome()` from `@artisan-toolbox/front-awesome/vite` to the application's Vite plugins. It uses `@web.awesome.me/webawesome-pro` for Front Awesome imports when the application has Pro installed and uses Core otherwise. Keep the application's direct Web Awesome imports pointed at the edition it uses.
 
+With the Front Awesome source preview and Web Awesome 3.16 or later, pass `without-fragment` to `Include` to load a whole fetched HTML file while keeping a hash in `src`. Same-page `#id` references still select that element. Include only trusted HTML.
+
 ## Integrations
 
 VueUse composables can simplify Vue event listeners and DOM measurements. Declare `@vueuse/core` in your app if your own code imports it. Use the [VueUse documentation](https://vueuse.org/) to check the installed API.

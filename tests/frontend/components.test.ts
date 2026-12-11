@@ -20,9 +20,15 @@ const tags = manifest.modules
     );
 
 test('exports the supported Core catalog through both public direct paths and the Vue barrel', () => {
-    expect(definitions.map(({ tag }) => tag).sort()).toEqual(tags.toSorted());
     const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
+    const directExports = Object.values(pkg.exports).flatMap((target) => {
+        if (typeof target !== 'string') return [];
+        const match = target.match(/^\.\/resources\/js\/components\/WebAwesome\/(\w+)\.vue$/);
+        return match ? [match[1]] : [];
+    });
+    expect(definitions.map(({ name }) => name).sort()).toEqual([...new Set(directExports)].sort());
     for (const definition of definitions) {
+        expect(tags).toContain(definition.tag);
         expect(components).toHaveProperty(definition.name);
         for (const prefix of ['components', 'components/WebAwesome']) {
             expect(pkg.exports[`./${prefix}/${definition.name}.vue`]).toBe(

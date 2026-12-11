@@ -2,8 +2,8 @@
   "upstream": [
     {
       "edition": "core",
-      "version": "3.15.0",
-      "examples": 719
+      "version": "3.16.0",
+      "examples": 720
     },
     {
       "edition": "pro",
@@ -19,7 +19,7 @@
     "Shadow part structure"
   ],
   "scriptSetup": {
-    "executedExamples": 286,
+    "executedExamples": 287,
     "examplesWithoutExecutableScripts": 720,
     "additionalPrerequisites": [
       {
@@ -187,7 +187,7 @@
       }
     ]
   },
-  "interactionScope": "Every upstream example renders and its supported setup executes. Select and Combobox fixtures use data-driven wrapper options where the markup can be mapped directly. Examples that require native option markup keep the native control and record the reason in the inventory. Dedicated browser tests exercise component families.",
+  "interactionScope": "The upstream examples for exported wrappers render and their supported setup executes. Select and Combobox fixtures use data-driven wrapper options where the markup can be mapped directly. Examples that require native option markup keep the native control and record the reason in the inventory. Dedicated browser tests exercise component families.",
   "externalAssets": "External source URLs remain in the original examples. Parity checks do not assert that every external CDN, remote image, remote document, or media file loads successfully. Dedicated interactions use local content where possible.",
   "references": "Action test references identify defined behavioral assertions. Run the browser suites to verify their results.",
   "components": [
@@ -794,12 +794,16 @@
       "name": "Include",
       "tag": "wa-include",
       "edition": "core",
-      "ownReferenceExamples": 4,
-      "renderedInExamples": 4,
+      "ownReferenceExamples": 5,
+      "renderedInExamples": 5,
       "actionTestReferences": [
         {
           "file": "tests/frontend/upstream-interactions.browser.test.ts",
           "title": "loads local include content and renders script-backed Markdown with public wrappers"
+        },
+        {
+          "file": "tests/frontend/upstream-interactions.browser.test.ts",
+          "title": "includes the whole fetched file when the Include wrapper disables fragment selection"
         }
       ]
     },

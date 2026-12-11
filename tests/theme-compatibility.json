@@ -1,6 +1,6 @@
 {
   "versions": {
-    "@awesome.me/webawesome": "3.15.0",
+    "@awesome.me/webawesome": "3.16.0",
     "tailwindcss": "4.3.5",
     "primevue": "4.5.5",
     "@primeuix/themes": "2.0.3"
@@ -25,12 +25,12 @@
     "components/lightbox/lightbox.styles.js": "1478cf69300ed53463a0d114cbc288130d886ae6a316ae6e2c10010d7590fdd8",
     "components/badge/badge.styles.js": "ea6ad5e3d43c049f4937f333175289285e892ad1ffb79926a3b38a9e25ad265c",
     "components/breadcrumb-item/breadcrumb-item.styles.js": "5ea38ec93eeb58c0c6106deea7554417391984ef46a48062db81e04e85da042c",
-    "components/button/button.styles.js": "476e05013c90adfe19cb1447ce8f9f7e229e0c5384c94f6eb288a0619d2a6a91",
+    "components/button/button.styles.js": "4154cf3763c8448400cb631889b3db3e30eba578eb03ef53258e7d25b793e94d",
     "components/callout/callout.styles.js": "4d93a7652436dba9e1cfc49ceb2d5cadaa7d62813e9aa481415ce20cfee6200a",
-    "components/input/input.styles.js": "af11c268450bb8c72da3614ba9f6c1ecdb356c4f2299189cb606961c3c9459cc",
+    "components/input/input.styles.js": "c8e338599ff93b0f2fcc40faff1ee88022d6b7dec20f5dd6b15970c0c2e568f8",
     "components/option/option.styles.js": "61778b93f847f0b5e181a9faaed1e688e11b8b0d182d7a475d22b68e7a642cc1",
-    "components/page/page.styles.js": "01c443ca29d6f24e8691f512153188d44e5ce27d12172b7e96e145defc3660c7",
-    "components/select/select.styles.js": "26b03c92d65039106cf55d871c1603a84fc03de627a781815f801985d5557ad8",
+    "components/page/page.styles.js": "23599f413e79ce40961b98f8490db2cbef852c1ea8ef7a7c5567b32f9d3dc8c9",
+    "components/select/select.styles.js": "856c3c84246293e2f56afbbe60ef9779e5af1252516e2170e7416712c02a0919",
     "components/tag-input/tag-input.styles.js": "fb2584419850e9c859c53e5aaac2790cc90b5bd723ae73fa3f0fe17b2dca2aad"
   },
   "inventory": {

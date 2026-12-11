@@ -5,7 +5,6 @@
                 wa-breadcrumb-item,
                 wa-button,
                 wa-combobox,
-                wa-input,
                 wa-option,
                 wa-select,
                 wa-tag-input
@@ -22,7 +21,6 @@
                 wa-breadcrumb-item,
                 wa-button,
                 wa-combobox,
-                wa-input,
                 wa-option,
                 wa-select,
                 wa-tag-input
@@ -31,6 +29,10 @@
         :is(wa-combobox, wa-select, wa-tag-input) > [slot='start']
     ) {
         margin-inline-start: revert-layer;
+    }
+
+    :where(wa-input > :is([slot='start'], [slot='end'])) {
+        margin-inline: revert-layer;
     }
 
     :where(wa-combobox, wa-select) > small:where(:not([slot]), [slot='']) {

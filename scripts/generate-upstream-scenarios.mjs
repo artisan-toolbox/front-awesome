@@ -2,7 +2,11 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseFragment } from 'parse5';
 import { format } from 'vite-plus/fmt';
-import { requireRichTextEditor, usesProLicense } from './web-awesome-edition.mjs';
+import {
+    isExportedCoreComponent,
+    requireRichTextEditor,
+    usesProLicense,
+} from './web-awesome-edition.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const pro = process.argv.includes('--pro');
@@ -10,10 +14,14 @@ const core = resolve(root, 'node_modules/@awesome.me/webawesome/dist');
 const upstream = pro ? resolve(root, 'node_modules/@web.awesome.me/webawesome-pro/dist') : core;
 const fixtureRoot = pro ? 'tests/pro' : 'tests/frontend';
 const coreManifest = JSON.parse(readFileSync(resolve(core, 'custom-elements.json'), 'utf8'));
+const { exports } = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
 const coreTags = new Set(
     coreManifest.modules
         .flatMap((module) => module.declarations ?? [])
-        .filter(({ tagName }) => tagName)
+        .filter(
+            ({ tagName, name }) =>
+                tagName && isExportedCoreComponent(exports, name.replace(/^Wa/, '')),
+        )
         .map((declaration) => declaration.tagName),
 );
 const manifest = JSON.parse(readFileSync(resolve(upstream, 'custom-elements.json'), 'utf8'));
@@ -22,7 +30,7 @@ const declarations = manifest.modules
     .filter((declaration) => declaration.tagName);
 if (pro) requireRichTextEditor(declarations);
 const components = declarations
-    .filter(({ tagName }) => !pro || usesProLicense(upstream, tagName))
+    .filter(({ tagName }) => (pro ? usesProLicense(upstream, tagName) : coreTags.has(tagName)))
     .map((declaration) => ({ name: declaration.name.replace(/^Wa/, ''), tag: declaration.tagName }))
     .sort((left, right) => left.name.localeCompare(right.name));
 const supportedTags = new Set([...coreTags, ...components.map((component) => component.tag)]);
@@ -269,7 +277,7 @@ if (process.argv.includes('--coverage')) {
                 })),
         },
         interactionScope:
-            'Every upstream example renders and its supported setup executes. Select and Combobox fixtures use data-driven wrapper options where the markup can be mapped directly. Examples that require native option markup keep the native control and record the reason in the inventory. Dedicated browser tests exercise component families.',
+            'The upstream examples for exported wrappers render and their supported setup executes. Select and Combobox fixtures use data-driven wrapper options where the markup can be mapped directly. Examples that require native option markup keep the native control and record the reason in the inventory. Dedicated browser tests exercise component families.',
         externalAssets:
             'External source URLs remain in the original examples. Parity checks do not assert that every external CDN, remote image, remote document, or media file loads successfully. Dedicated interactions use local content where possible.',
         references:

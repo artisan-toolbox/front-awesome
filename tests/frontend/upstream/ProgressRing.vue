@@ -35,10 +35,10 @@
                 <Divider data-upstream-index="1"></Divider>
 
                 <div class="wa-cluster">
-                    <Button data-upstream-index="2" appearance="filled" circle
+                    <Button data-upstream-index="2" appearance="filled" pill
                         ><Icon data-upstream-index="3" name="minus" label="Decrease"></Icon
                     ></Button>
-                    <Button data-upstream-index="4" appearance="filled" circle
+                    <Button data-upstream-index="4" appearance="filled" pill
                         ><Icon data-upstream-index="5" name="plus" label="Increase"></Icon
                     ></Button>
                 </div>

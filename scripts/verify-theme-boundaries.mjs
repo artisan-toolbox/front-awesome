@@ -17,7 +17,7 @@ export async function verifyThemeBoundaries(page, { legacy }) {
             <h3 id="outside">Outside a slot</h3><small id="outside-small">Small text</small>
             <section style="--spacing:8px"><div id="outside-spacing" class="p-4">Custom spacing</div></section>
             <wa-button><span id="button-start" slot="start">S</span>Button</wa-button>
-            <wa-input label="Amount"><span id="input-start" slot="start">$</span></wa-input>
+            <wa-input label="Amount"><span id="input-start" slot="start">$</span><span id="input-end" slot="end">USD</span></wa-input>
             <wa-badge><span id="badge-start" slot="start">S</span>Badge</wa-badge>
             <wa-breadcrumb-item><span id="breadcrumb-start" slot="start">S</span>Item</wa-breadcrumb-item>
             <wa-callout><span id="callout-icon" slot="icon">!</span>Callout</wa-callout>
@@ -61,13 +61,13 @@ export async function verifyThemeBoundaries(page, { legacy }) {
             action.className = '';
             action.style.setProperty('--spacing', '12px');
             const customActionPadding = css('actions').padding;
-            const slots = [
-                'button-start',
-                'input-start',
-                'badge-start',
-                'breadcrumb-start',
-                'callout-icon',
-            ].map((id) => parseFloat(css(id).marginInlineEnd));
+            const slots = ['button-start', 'badge-start', 'breadcrumb-start', 'callout-icon'].map(
+                (id) => parseFloat(css(id).marginInlineEnd),
+            );
+            const inputAffixes = ['input-start', 'input-end'].map((id) => {
+                const { marginInlineStart, marginInlineEnd } = css(id);
+                return parseFloat(marginInlineStart) + parseFloat(marginInlineEnd);
+            });
             find('button-start').className = 'me-0';
             const internalPadding = [
                 ['scoped-card', 'body'],
@@ -80,6 +80,7 @@ export async function verifyThemeBoundaries(page, { legacy }) {
             );
             return {
                 slots,
+                inputAffixes,
                 actionPadding,
                 customActionPadding,
                 focusResult,
@@ -113,6 +114,10 @@ export async function verifyThemeBoundaries(page, { legacy }) {
     assert.ok(
         result.slots.every((margin) => margin > 0),
         JSON.stringify(result.slots),
+    );
+    assert.ok(
+        result.inputAffixes.every((margin) => margin > 0),
+        `Input affix inline margins: ${result.inputAffixes.join(', ')}`,
     );
     const spacing = legacy ? 6 : 4;
     const small = `${spacing * 4}px`;

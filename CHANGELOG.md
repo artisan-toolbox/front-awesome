@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Dependencies
+
+- Use VueUse 15.1 or later within version 15. The existing Vue and Node.js requirements also satisfy VueUse 15.
+- Use Web Awesome Core 3.16.0. `Include` supports `without-fragment` for fetched files.
+
+### Fixes
+
+- Preserve the native spacing of `Input` adornments with the shared Tailwind theme on Web Awesome 3.15 and 3.16.
+
 ## [1.0.0-beta.16] - 2026-12-03
 
 ### Features

@@ -510,7 +510,7 @@
 
                 <Button
                     data-upstream-index="6"
-                    size="small"
+                    size="s"
                     class="view-all"
                     data-lightbox="open lightbox-hidden"
                 >

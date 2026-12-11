@@ -510,6 +510,19 @@ test('loads local include content and renders script-backed Markdown with public
         .toBe('Ready');
 });
 
+test('includes the whole fetched file when the Include wrapper disables fragment selection', async () => {
+    const html = '<section id="selected"><p>Selected content</p></section><p>Other content</p>';
+    const src = `data:text/html,${encodeURIComponent(html)}#selected`;
+    const root = await mount(() => [
+        h(Include, { src }),
+        h(Include, { src, withoutFragment: true }),
+    ]);
+    const [fragment, fullFile] = root.querySelectorAll('wa-include');
+
+    await expect.poll(() => fragment.textContent).toBe('Selected content');
+    await expect.poll(() => fullFile.textContent).toBe('Selected contentOther content');
+});
+
 test('forwards real mutation, resize, and intersection observer events from projected elements', async () => {
     let mutations = 0;
     let resizes = 0;
