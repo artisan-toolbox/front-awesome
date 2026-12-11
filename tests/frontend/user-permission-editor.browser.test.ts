@@ -115,15 +115,27 @@ function mount(
 
 const readPermission = () => page.getByRole('checkbox', { name: 'Review invoices' });
 const toggleReadPermission = async () => {
-    await expect.element(readPermission()).toBeVisible();
-    const input = readPermission().element();
-    if (input instanceof HTMLElement) input.focus();
+    const permission = readPermission();
+    await expect.element(permission).toBeVisible();
+    const input = permission.element();
+    if (!(input instanceof HTMLInputElement)) throw new Error('Missing permission checkbox.');
+    input.focus();
+    await expect.element(permission).toHaveFocus();
     await userEvent.keyboard(' ');
+    await expect.element(permission).toBeChecked();
 };
 const find = () => page.getByRole('searchbox', { name: 'Find a permission or role' });
 const save = () => page.getByRole('button', { name: 'Save changes', exact: true });
-const open = async (button = 'Show Jordan') =>
-    page.getByRole('button', { name: button, exact: true }).click();
+async function open(button = 'Show Jordan') {
+    const dialog = document.querySelector('wa-dialog.permission-editor');
+    if (!dialog) throw new Error('Missing permission editor dialog.');
+
+    const shown = new Promise<void>((resolve) => {
+        dialog.addEventListener('wa-after-show', () => resolve(), { once: true });
+    });
+    await page.getByRole('button', { name: button, exact: true }).click();
+    await shown;
+}
 
 test('shows a role requirement badge and keeps its assignment editable', async () => {
     const snapshot = permissions();
