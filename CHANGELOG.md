@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.0-beta.17] - 2026-12-11
+
+### Features
+
+- **Upgrade to Web Awesome Core 3.16 and VueUse 15.1** (`ba35555`)
+  Upgrades `@awesome.me/webawesome` to `^3.16.0` and replaces VueUse 14 with `@vueuse/core` `^15.1.0`, without changing the existing Vue or Node.js requirements. The Include wrapper exposes the optional boolean `without-fragment` (`withoutFragment`) prop. On Web Awesome 3.16 or later, it loads the entire fetched HTML document even when `src` contains a hash. By default, a hash in a fetched URL still selects just the named fragment, and same-page `#id` references still select the matching element. Browser tests cover both fetched-document behaviors, and the development guide documents the option and recommends including only trusted HTML. The shared Tailwind theme preserves native spacing for both Input adornment slots on Web Awesome 3.15 and 3.16, with verification for both slots and refreshed button, input, page, and select compatibility baselines. The generators and coverage reporting distinguish exported Core wrappers; the refreshed upstream fixtures track 720 examples, including a fifth Include example, with 287 setup examples executed. The Lightbox, Progress Ring, and Scroller fixture updates align with the upstream examples and do not require users to migrate those component APIs.
+
+### Tests
+
+- **Wait for the permission dialog before testing keyboard toggles** (`6959807`)
+  The permission editor browser test now waits for the dialog’s `wa-after-show` event before interacting with it. It verifies that the native permission checkbox receives focus and that pressing Space checks it, so the test exercises keyboard behavior after the dialog has finished opening. This is a test-only change and requires no application migration.
+
 ## Unreleased
 
 ### Dependencies
